@@ -1,10 +1,10 @@
-/* Artisan Optical Site CMS Data - Updated 2026-12-30 09:53:11 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/30 10:51:16 */
 window.ARTISAN_DATA = {
   "theme": "noir-gold",
   "security": {
-    "pinEnabled": false,
+    "pinEnabled": true,
     "pin": "8888",
-    "hideFooterAdminBtn": false
+    "hideFooterAdminBtn": true
   },
   "sections": [
     {
@@ -541,5 +541,32 @@ window.ARTISAN_DATA = {
       "q": "眼鏡戴久歪了或鼻墊發黃，需要另外收費嗎？",
       "a": "職人眼鏡提供終身免費基礎保養服務！不論是超音波深層清洗、鼻墊更換或鏡腳鬆緊角度微調，隨時路過都能進店免費處理。"
     }
-  ]
+  ],
+  "style": {
+    "heroLayout": "arch",
+    "lookbookLayout": "strip",
+    "radiusMode": "soft",
+    "spacingMode": "normal",
+    "cardStyle": "soft",
+    "customAccent": "",
+    "customPaper": "",
+    "textureMode": "paper",
+    "frameMask": "arch",
+    "heroFocusX": 50,
+    "heroFocusY": 22,
+    "fontStyle": "serif",
+    "fontScale": 1,
+    "headingTracking": "normal",
+    "textAlign": "left",
+    "highlightStyle": "underline",
+    "fxOpticalFocus": true,
+    "fxParallax": true,
+    "fxSheen": true,
+    "fxSplashIntro": true,
+    "fxKenBurns": false,
+    "fxAuraGlow": false,
+    "fxBokeh": false,
+    "fxMarquee": false,
+    "fxReadBar": true
+  }
 };
