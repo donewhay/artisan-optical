@@ -1,0 +1,4 @@
+data/history/
+*.log
+.DS_Store
+Thumbs.db

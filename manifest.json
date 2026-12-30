@@ -1,0 +1,18 @@
+{
+  "name": "職人眼鏡 Artisan Optical",
+  "short_name": "職人眼鏡",
+  "description": "日韓年輕精品眼鏡選物 × 高度近視超薄光學美學 × 桃園龜山文青店",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "assets/images/hero-lifestyle.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

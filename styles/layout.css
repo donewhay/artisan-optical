@@ -1,0 +1,264 @@
+/* =========================================================
+   Base Reset & Mobile-First Exhibition Frame
+   在手機螢幕 (<=480px) 100% 滿版原生呈現；
+   在電腦瀏覽器開啟時呈現精緻的置中日韓行動畫冊視窗。
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans-tc);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(217, 155, 155, 0.14), transparent 36%),
+    radial-gradient(circle at 85% 78%, rgba(184, 132, 84, 0.14), transparent 40%),
+    linear-gradient(to right, rgba(26, 25, 23, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 23, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Desktop Ambient Exhibition Shell */
+.exhibition-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* 桌機左右兩側低調編輯部導引欄（小螢幕自動隱藏） */
+.desktop-rail {
+  display: none;
+}
+
+/* 手機主視窗容器 */
+.mobile-shell {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: var(--mobile-max-w);
+  min-height: 100dvh;
+  background-color: var(--bg-paper);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* 極細宣紙微粒質感層 */
+.mobile-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 520px) {
+  .exhibition-stage {
+    padding: 28px 24px 48px;
+    gap: 44px;
+  }
+
+  .mobile-shell {
+    border-radius: 34px;
+    box-shadow: var(--shadow-phone);
+    min-height: calc(100dvh - 76px);
+  }
+}
+
+@media (min-width: 1020px) {
+  .desktop-rail {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 40px;
+    width: 220px;
+    height: calc(100dvh - 80px);
+    padding: 12px 0;
+    color: var(--ink-secondary);
+  }
+
+  .desktop-rail--left {
+    align-items: flex-start;
+  }
+
+  .desktop-rail--right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .rail-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .rail-title {
+    font-family: var(--font-serif-tc);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-primary);
+    line-height: 1.45;
+  }
+
+  .rail-desc {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--ink-secondary);
+  }
+
+  .rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .rail-nav a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.25s ease, transform 0.25s ease;
+  }
+
+  .rail-nav a:hover,
+  .rail-nav a.is-active {
+    color: var(--ink-primary);
+    transform: translateX(4px);
+  }
+
+  .rail-nav a.is-active::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: var(--accent-seal);
+  }
+
+  .rail-vertical {
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif-tc);
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    color: var(--ink-muted);
+  }
+
+  .rail-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--ink-muted);
+  }
+
+  .rail-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line-strong);
+    background: rgba(253, 252, 250, 0.72);
+    font-size: 11px;
+    color: var(--ink-primary);
+  }
+}
+
+/* 通用輔助與進場動效 */
+.mono {
+  font-family: var(--font-mono);
+}
+
+.serif-tc {
+  font-family: var(--font-serif-tc);
+}
+
+.editorial {
+  font-family: var(--font-editorial);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

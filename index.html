@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="birch-red">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f4ee" />
+  <title>職人眼鏡 Artisan Optical — 日韓選物 × 專業驗光 × 超薄光學美學</title>
+  <meta
+    name="description"
+    content="職人眼鏡 Artisan Optical（桃園龜山文青店）。專精日韓輕量精品鏡框、高度近視超薄鏡片客製、HOYA／SEIKO／Kodak 授權驗光與日韓彩拋隱形眼鏡選物。"
+  />
+  <!-- LINE / Facebook 分享預覽卡片 (Open Graph) & PWA 手機 App 化 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="職人眼鏡 Artisan Optical — 日韓選物 × 超薄光學美學" />
+  <meta property="og:description" content="桃園龜山 A7 文青店｜透明配到好 NT$990 起、高度近視 HOYA/SEIKO 超薄藏邊、日韓彩拋現貨與終身免費保養。" />
+  <meta property="og:image" content="assets/images/hero-lifestyle.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="職人眼鏡" />
+  <link rel="manifest" href="manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@300;400;500;700;800&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@400;500;600&family=Space+Mono:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/stories-cms.css" />
+  <link rel="stylesheet" href="styles/visual-fx.css" />
+</head>
+<body>
+  <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫) -->
+  <div class="splash-intro" id="splashIntro" aria-hidden="true">
+    <div class="splash-intro__reticle">
+      <span class="brand-mark__seal" style="width:28px;height:28px;"></span>
+    </div>
+    <div class="splash-intro__zh" id="splashZh">職人眼鏡</div>
+    <div class="splash-intro__meta">OPTICAL FOCUS · 1.74 AS</div>
+  </div>
+  <div class="exhibition-stage">
+    <!-- 桌機左側編輯導讀（開啟雙欄工作台時自動讓位） -->
+    <aside class="desktop-rail desktop-rail--left" aria-label="桌面預覽導覽">
+      <div>
+        <div class="rail-kicker">MOBILE OFFICIAL + PRO CMS</div>
+        <h2 class="rail-title">職人眼鏡<br />Artisan Optical</h2>
+        <p class="rail-desc">
+          日韓精品簡約手機官網。<br />
+          點擊下方按鈕進入「左編輯・右即時預覽」雙欄工作台，體驗全站無死角修改、日韓濾鏡修圖與版本時光機。
+        </p>
+        <nav class="rail-nav" id="desktopRailNav">
+          <a href="#top" class="is-active" data-section="top">00 // 限動與封面</a>
+          <a href="#thinness" data-section="thinness">01 // 超薄光學實測</a>
+          <a href="#lookbook" data-section="lookbook">02 // 職人嚴選畫冊</a>
+          <a href="#plans" data-section="plans">03 // 透明配鏡處方箋</a>
+          <a href="#atelier" data-section="atelier">04 // 原木空間與驗光</a>
+          <a href="#contacts" data-section="contacts">05 // 日韓瞳色選物</a>
+          <a href="#reviews" data-section="reviews">06 // 在地口碑與 FAQ</a>
+          <a href="#visit" data-section="visit">07 // 龜山文青店指南</a>
+        </nav>
+
+        <button type="button" class="btn btn--primary" style="margin-top: 20px; width: 100%; font-size: 12px;" data-open-cms>
+          ⚙ 開啟雙欄管理工作台
+        </button>
+      </div>
+      <div class="rail-badge">
+        <span class="status-dot" id="railStatusDot"></span>
+        <span id="railStatusText">桃園龜山文青店</span>
+      </div>
+    </aside>
+
+    <!-- =====================================================
+         MOBILE OFFICIAL WEBSITE SHELL (Max 430px)
+         ===================================================== -->
+    <main class="mobile-shell" id="top">
+      <!-- 頂部 2px 光學閱讀進度條 & 氛圍光暈 / 散景光點特效層 -->
+      <div class="read-progress-bar" id="readProgressBar" aria-hidden="true"></div>
+      <div class="ambient-aura" aria-hidden="true">
+        <span class="ambient-aura__blob ambient-aura__blob--1"></span>
+        <span class="ambient-aura__blob ambient-aura__blob--2"></span>
+      </div>
+      <div class="bokeh-layer" aria-hidden="true">
+        <span class="bokeh-dot"></span><span class="bokeh-dot"></span><span class="bokeh-dot"></span><span class="bokeh-dot"></span>
+      </div>
+
+      <!-- 0. 即時活動／公休公告橫幅 (支援自動倒數與過期隱藏) -->
+      <div class="announce-bar" id="announceBar">
+        <span id="announceText">✨ 門市人氣限定：透明配到好 NT$990 起｜打卡贈職人極細纖維眼鏡布</span>
+        <span class="announce-countdown" id="announceCountdown" style="display:none;"></span>
+      </div>
+
+      <!-- 1. Sticky Optical Top Telemetry Bar -->
+      <header class="top-bar">
+        <a href="#top" class="brand-mark" id="brandLogoTrigger" aria-label="職人眼鏡 Artisan Optical（長按可開管理後台）">
+          <span class="brand-mark__seal" aria-hidden="true"></span>
+          <span class="brand-mark__text">
+            <span class="brand-mark__zh" id="brandZh">職人眼鏡</span>
+            <span class="brand-mark__en" id="brandEn">ARTISAN OPTICAL</span>
+          </span>
+        </a>
+
+        <div class="top-bar__status" id="liveStatusPill">
+          <span class="status-dot" id="liveStatusDot" aria-hidden="true"></span>
+          <span id="liveStatusLabel">13:00–22:00</span>
+        </div>
+
+        <button type="button" class="menu-trigger" id="openMenuBtn" aria-label="開啟選單" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
+      <!-- 1.5 IG-Style Artisan Stories Tray -->
+      <section class="stories-tray" aria-label="職人限動精選">
+        <div class="stories-tray__head">
+          <span class="stories-tray__title">ARTISAN STORIES · 店內即時動態</span>
+          <span class="stories-tray__tip">點擊觀看</span>
+        </div>
+        <div class="stories-list no-scrollbar" id="storiesList"></div>
+      </section>
+
+      <!-- 2. Broken-Grid Editorial Hero -->
+      <section class="hero" aria-label="品牌首頁視覺">
+        <div class="hero__index-row">
+          <span id="heroCodeLabel">NO.01 // A7 WENQING ATELIER</span>
+          <span id="heroOpticalCode">PD 62mm · 1.74 AS</span>
+        </div>
+
+        <div class="hero__grid">
+          <div class="hero__vertical-col">
+            <span class="hero__seal-stamp" aria-hidden="true">めがね</span>
+            <h1 class="hero__zh-title" id="heroZhTitle">職人眼鏡</h1>
+            <span class="hero__vertical-sub">OPTICAL STUDIO</span>
+          </div>
+
+          <div class="hero__collage">
+            <figure class="hero__arch-frame">
+              <span class="hero__arch-tag" id="heroArchTag">JK MINIMAL · SELECT</span>
+              <img id="heroMainImg" src="assets/images/hero-lifestyle.jpg" alt="職人眼鏡生活風格主視覺" loading="eager" />
+            </figure>
+
+            <div class="hero__inset-card" data-open-look="0" role="button" tabindex="0" aria-label="檢視精選鏡框詳情">
+              <div class="hero__inset-img">
+                <img id="heroInsetImg" src="assets/images/frame-rosegold-front.jpg" alt="職人嚴選精選框" loading="eager" />
+              </div>
+              <div class="hero__inset-caption">
+                <span id="heroInsetCode">48□19-145</span>
+                <strong>職人嚴選 ↗</strong>
+              </div>
+            </div>
+
+            <div class="hero__orb-badge" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <defs>
+                  <path id="orbCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                </defs>
+                <text font-family="Space Mono, monospace" font-size="8.6" fill="#5e5850" letter-spacing="2.2">
+                  <textPath href="#orbCircle">ARTISAN OPTICAL • CRAFTED VISION •</textPath>
+                </text>
+              </svg>
+              <span class="hero__orb-center">A7<br />268</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__statement">
+          <p class="hero__headline" id="heroHeadline">Lightness, <em>precision</em>,<br />and quiet craft.</p>
+          <p class="hero__lead" id="heroLead"></p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary" data-open-booking="預約專業驗光">
+              預約驗光諮詢 <span aria-hidden="true">→</span>
+            </button>
+            <a href="#thinness" class="btn btn--outline">超薄實測</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Scroll-Driven Optical Ruler / Marquee -->
+      <div class="optical-ruler" aria-hidden="true">
+        <div class="optical-ruler__track" id="opticalRulerTrack">
+          <div class="ruler-segment"><span class="ruler-segment__label">01 // HOYA · SEIKO · KODAK</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">02 // ULTRA-THIN 1.67 · 1.74 AS</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">03 // JP &amp; KR SELECT FRAMES</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">04 // LIFETIME FREE CARE</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">05 // WENQING RD. NO.268</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">01 // HOYA · SEIKO · KODAK</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">02 // ULTRA-THIN 1.67 · 1.74 AS</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">03 // JP &amp; KR SELECT FRAMES</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">04 // LIFETIME FREE CARE</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ruler-segment"><span class="ruler-segment__label">05 // WENQING RD. NO.268</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+
+      <!-- ===== 可自由開關與上下重排的動態章節容器 ===== -->
+      <div id="dynamicSectionsContainer">
+        <!-- Section: thinness -->
+        <section class="section reveal" id="thinness" data-sec-id="thinness">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>01</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">OPTICAL THINNESS LAB</span>
+              <h2 class="sec-head__zh">高度近視超薄美學實測</h2>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <div class="lab-tabs" id="labTabs" role="tablist" aria-label="超薄實拍案例"></div>
+
+            <div class="lab-viewport">
+              <img id="labPhoto" src="assets/images/lens-hoya-side.jpg" alt="超薄鏡片側面厚度" />
+              <div class="lab-hud" aria-hidden="true">
+                <span class="lab-hud__corner lab-hud__corner--tl"></span>
+                <span class="lab-hud__corner lab-hud__corner--tr"></span>
+                <span class="lab-hud__corner lab-hud__corner--bl"></span>
+                <span class="lab-hud__corner lab-hud__corner--br"></span>
+              </div>
+              <span class="lab-viewport-tag" id="labPhotoTag">SIDE SCALE · REAL SHOT</span>
+
+              <div class="lab-angle-toggle" role="group" aria-label="檢視視角切換">
+                <button type="button" class="lab-angle-btn is-active" data-lab-angle="side">側面薄度</button>
+                <button type="button" class="lab-angle-btn" data-lab-angle="front">正面框型</button>
+              </div>
+            </div>
+
+            <div class="lab-controls">
+              <div class="lab-slider-head">
+                <label for="diopterSlider" class="lab-slider-label">模擬近視度數</label>
+                <div class="lab-diopter-readout" id="diopterReadout">-7.00D <span>700 度</span></div>
+              </div>
+              <input type="range" id="diopterSlider" class="range-input" min="200" max="1000" step="50" value="700" aria-label="調整近視度數" />
+              <div class="index-pills" role="group" aria-label="選擇鏡片折射率">
+                <button type="button" class="index-pill" data-index="1.56"><strong>1.56</strong><span>標準球面</span></button>
+                <button type="button" class="index-pill" data-index="1.60"><strong>1.60</strong><span>薄型非球</span></button>
+                <button type="button" class="index-pill" data-index="1.67"><strong>1.67</strong><span>超薄非球</span></button>
+                <button type="button" class="index-pill is-active" data-index="1.74"><strong>1.74</strong><span>極薄訂製</span></button>
+              </div>
+              <div class="thickness-meter">
+                <div class="thickness-bars">
+                  <div class="t-bar-row"><span>1.56 標準</span><div class="t-bar-track"><div class="t-bar-fill t-bar-fill--std" id="barStd"></div></div><span class="t-bar-val" id="valStd">4.9mm</span></div>
+                  <div class="t-bar-row"><span id="chosenIdxLabel">1.74 職人</span><div class="t-bar-track"><div class="t-bar-fill t-bar-fill--chosen" id="barChosen"></div></div><span class="t-bar-val" id="valChosen">3.6mm</span></div>
+                </div>
+                <div class="thickness-saving"><small>約薄化</small><strong id="savingPercent">-27%</strong></div>
+              </div>
+              <p class="lab-tip" id="labAdvice"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: lookbook -->
+        <section class="lookbook-wrap reveal" id="lookbook" data-sec-id="lookbook">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>02</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">CURATED FRAME LOOKBOOK</span>
+              <h2 class="sec-head__zh">職人嚴選・日韓鏡框畫冊</h2>
+            </div>
+          </div>
+          <div class="lookbook-hint"><span>點擊卡片查看臉型適配與尺寸銘文</span><span>SWIPE →</span></div>
+          <div class="filmstrip no-scrollbar" id="lookbookTrack"></div>
+        </section>
+
+        <!-- Section: plans -->
+        <section class="section section--wood reveal" id="plans" data-sec-id="plans">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>03</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">TRANSPARENT PRESCRIPTION</span>
+              <h2 class="sec-head__zh">透明配到好・處方箋方案</h2>
+            </div>
+          </div>
+          <div class="ticket-stack" id="ticketAccordion"></div>
+          <div class="lens-brands">
+            <div class="lens-brands__label">AUTHORIZED OPTICAL LENS PARTNERS</div>
+            <div class="lens-brands__grid">
+              <div class="lens-brand-pill"><strong>HOYA</strong><span>日本光學</span></div>
+              <div class="lens-brand-pill"><strong>SEIKO</strong><span>日本精工</span></div>
+              <div class="lens-brand-pill"><strong>Kodak</strong><span>舒壓鏡片</span></div>
+              <div class="lens-brand-pill"><strong>PENTAX</strong><span>精密光學</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: atelier -->
+        <section class="section reveal" id="atelier" data-sec-id="atelier">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>04</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">THE ATELIER &amp; CRAFT</span>
+              <h2 class="sec-head__zh">溫潤木質空間・驗光儀式</h2>
+            </div>
+          </div>
+
+          <div class="atelier-split">
+            <div class="atelier-spine" aria-hidden="true">
+              <span class="atelier-spine__line"></span>
+              <span class="atelier-spine__text" id="atelierSpineText">以職人之手，調校每一道光線。</span>
+            </div>
+
+            <div>
+              <div class="atelier-gallery">
+                <figure class="atelier-photo atelier-photo--wide">
+                  <img id="atelierMainImg" src="assets/images/space-main.jpg" alt="明亮原木接待空間" loading="lazy" />
+                  <figcaption class="photo-cap" id="atelierMainCap">BRIGHT BIRCH WOOD · 無壓選鏡空間</figcaption>
+                </figure>
+                <figure class="atelier-photo atelier-photo--tall">
+                  <img id="atelierWallImg" src="assets/images/space-wood-wall.jpg" alt="原木陳列牆" loading="lazy" />
+                  <figcaption class="photo-cap" id="atelierWallCap">CURATED WALL</figcaption>
+                </figure>
+                <div class="atelier-photo--stack">
+                  <div class="atelier-photo--note">
+                    <span>PHILOSOPHY</span>
+                    <p id="atelierPhilosophy"></p>
+                  </div>
+                  <figure class="atelier-photo--mini">
+                    <img id="atelierMiniImg" src="assets/images/frames-table-strip.jpg" alt="開放式試戴桌" loading="lazy" />
+                  </figure>
+                </div>
+              </div>
+
+              <ol class="craft-steps" id="atelierSteps"></ol>
+
+              <div class="care-strip">
+                <div class="care-strip__head"><strong>職人終身貼心售後</strong><span>FREE LIFETIME CARE</span></div>
+                <div class="care-badges" id="atelierCareBadges"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: contacts -->
+        <section class="section section--dark iris-studio reveal" id="contacts" data-sec-id="contacts">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>05</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">JP &amp; KR CONTACT LENS STUDIO</span>
+              <h2 class="sec-head__zh">日韓瞳色選物・彩拋專區</h2>
+            </div>
+          </div>
+
+          <div class="iris-stage">
+            <div class="iris-orb" id="irisOrb" aria-hidden="true"></div>
+            <div>
+              <div class="iris-info__brand" id="irisBrand"></div>
+              <h3 class="iris-info__name" id="irisName"></h3>
+              <div class="iris-info__specs" id="irisSpecs"></div>
+              <p class="iris-info__desc" id="irisDesc"></p>
+            </div>
+          </div>
+
+          <div class="swatch-row" id="irisSwatchRow" role="tablist" aria-label="瞳色色票切換"></div>
+          <div class="contact-brand-tags" id="contactBrandTags" aria-label="經銷隱形眼鏡品牌"></div>
+        </section>
+
+        <!-- Section: reviews -->
+        <section class="section section--wood reveal" id="reviews" data-sec-id="reviews">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>06</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">REVIEWS &amp; OPTICAL FAQ</span>
+              <h2 class="sec-head__zh">在地真實口碑・配鏡問答</h2>
+            </div>
+          </div>
+          <div class="reviews-track no-scrollbar" id="reviewsTrack"></div>
+          <div class="faq-list" id="faqList"></div>
+        </section>
+
+        <!-- Section: visit -->
+        <section class="section reveal" id="visit" data-sec-id="visit">
+          <div class="sec-head">
+            <span class="sec-head__num" data-sec-num>07</span>
+            <div class="sec-head__meta">
+              <span class="sec-head__en">VISIT THE ATELIER</span>
+              <h2 class="sec-head__zh">門市資訊・建築指南</h2>
+            </div>
+          </div>
+
+          <div class="store-hero-card">
+            <div class="store-door-img">
+              <img id="storeDoorImg" src="assets/images/store-door-sign.jpg" alt="職人眼鏡門市門面標示" loading="lazy" />
+            </div>
+
+            <div class="store-body">
+              <div class="store-title-row">
+                <h3 id="storeName">職人眼鏡・龜山文青店</h3>
+                <span class="store-mrt-pill" id="storeMrtBadge">近機捷 A7 體大站</span>
+              </div>
+
+              <dl class="store-info-list">
+                <div class="store-info-row">
+                  <dt>ADDRESS</dt>
+                  <dd><span id="storeAddress"></span><small id="storeLandmark"></small></dd>
+                </div>
+                <div class="store-info-row">
+                  <dt>HOURS</dt>
+                  <dd><span id="storeHours"></span><small id="storeClosedNote"></small></dd>
+                </div>
+                <div class="store-info-row">
+                  <dt>PHONE</dt>
+                  <dd><a id="storePhoneLink" href="tel:033288318" style="text-decoration: underline; text-underline-offset: 3px;"></a></dd>
+                </div>
+              </dl>
+
+              <div class="vector-map-box" aria-label="職人眼鏡龜山文青店周邊簡圖">
+                <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img">
+                  <rect width="360" height="175" fill="#f3efe6" />
+                  <g stroke="rgba(26,25,23,0.06)" stroke-width="1">
+                    <line x1="0" y1="44" x2="360" y2="44" /><line x1="0" y1="88" x2="360" y2="88" /><line x1="0" y1="132" x2="360" y2="132" />
+                    <line x1="90" y1="0" x2="90" y2="175" /><line x1="180" y1="0" x2="180" y2="175" /><line x1="270" y1="0" x2="270" y2="175" />
+                  </g>
+                  <rect x="266" y="88" width="66" height="50" rx="8" fill="#e6dfd2" stroke="#c8bfb0" stroke-dasharray="3 3" />
+                  <circle cx="299" cy="113" r="11" fill="#273a52" />
+                  <text x="299" y="117" text-anchor="middle" fill="#fdfcfa" font-family="Space Mono, monospace" font-size="11" font-weight="700">P</text>
+                  <text x="299" y="150" text-anchor="middle" fill="#5e5850" font-family="Noto Sans TC, sans-serif" font-size="8.5">鄰近停車場</text>
+                  <rect x="234" y="0" width="24" height="134" fill="#d9d1c3" />
+                  <line x1="246" y1="4" x2="246" y2="112" stroke="#f7f4ee" stroke-width="1.5" stroke-dasharray="6 5" />
+                  <text x="246" y="45" text-anchor="middle" fill="#5e5850" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="600" writing-mode="tb">文學路</text>
+                  <path d="M 10,8 L 352,164" stroke="#3c3935" stroke-width="26" stroke-linecap="square" />
+                  <path d="M 10,8 L 352,164" stroke="#f7f4ee" stroke-width="1.4" stroke-dasharray="8 7" opacity="0.7" />
+                  <text x="150" y="76" transform="rotate(24.5 150 76)" text-anchor="middle" fill="#fdfcfa" font-family="Noto Sans TC, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3">文 青 路</text>
+                  <g transform="translate(56, 56)"><rect x="-18" y="-11" width="36" height="22" rx="11" fill="#fdfcfa" stroke="#c8bfb0" /><text x="0" y="3.5" text-anchor="middle" fill="#5e5850" font-family="Space Mono, monospace" font-size="8.5" font-weight="700">7-11</text></g>
+                  <g transform="translate(212, 74)"><rect x="-20" y="-11" width="40" height="22" rx="11" fill="#fdfcfa" stroke="#c8bfb0" /><text x="0" y="3.5" text-anchor="middle" fill="#2c6e49" font-family="Noto Sans TC, sans-serif" font-size="8.5" font-weight="700">全家</text></g>
+                  <g transform="translate(184, 126)"><circle cx="0" cy="0" r="18" fill="rgba(200,62,43,0.16)" /><circle cx="0" cy="0" r="7" fill="#c83e2b" stroke="#fdfcfa" stroke-width="2.2" /><rect x="-56" y="13" width="112" height="22" rx="11" fill="#191816" /><text x="0" y="27.5" text-anchor="middle" fill="#fdfcfa" font-family="Noto Sans TC, sans-serif" font-size="9.5" font-weight="600">職人眼鏡・文青路268號</text></g>
+                </svg>
+              </div>
+
+              <div class="pay-badges" id="storePayBadges" aria-label="支援行動支付"></div>
+              <div class="social-quick-row" id="storeSocialRow"></div>
+
+              <div class="store-cta-grid">
+                <a id="storeMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline">開啟地圖導航</a>
+                <a id="storeCallBtn" href="tel:033288318" class="btn btn--outline">立即撥打電話</a>
+                <button type="button" class="btn btn--seal btn--full" data-open-booking="預約驗光與配鏡諮詢">
+                  線上預約驗光 / 社群私訊諮詢 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Editorial Footer -->
+      <footer class="site-footer">
+        <div class="footer-giant">Artisan<br />Optical.</div>
+        <p class="footer-sub">
+          職人眼鏡・日韓選物美學與精密視光的交會點。<br />
+          歡迎追蹤官方社群，掌握最新鏡框到貨與檔期限定配鏡優惠。
+        </p>
+
+        <div class="footer-links" id="footerSocialLinks"></div>
+
+        <div class="footer-copy">
+          <span>© ARTISAN OPTICAL</span>
+          <button type="button" class="admin-entry-btn" id="footerAdminBtn" data-open-cms>⚙ 老闆管理後台</button>
+        </div>
+      </footer>
+
+      <!-- Floating Glass Dock Pill -->
+      <nav class="floating-dock" aria-label="主要行動導覽">
+        <a href="#top" class="dock-item is-active" data-dock="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" /></svg><span>首頁</span>
+        </a>
+        <a href="#thinness" class="dock-item" data-dock="thinness">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="7" cy="12" r="4" /><circle cx="17" cy="12" r="4" /><path d="M11 12h2" /></svg><span>光學</span>
+        </a>
+        <a href="#lookbook" class="dock-item" data-dock="lookbook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M4 15l4.5-4.5L13 15l3-3 4 4" /></svg><span>選框</span>
+        </a>
+        <a href="#visit" class="dock-item" data-dock="visit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></svg><span>門市</span>
+        </a>
+        <button type="button" class="dock-item dock-item--cta" data-open-booking="預約專業驗光">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg><span>預約</span>
+        </button>
+      </nav>
+    </main>
+
+    <aside class="desktop-rail desktop-rail--right" aria-hidden="true">
+      <div class="rail-meta">TAOYUAN GUISHAN<br />NO.268 WENQING RD.<br />TEL 03-328-8318</div>
+      <div class="rail-vertical">日韓輕奢選物・精密光學薄化美學</div>
+      <div class="rail-meta">PRO CMS WORKBENCH<br />SPLIT LIVE PREVIEW<br />MEDIA STUDIO + HISTORY</div>
+    </aside>
+  </div>
+
+  <!-- Full-Screen IG Story Viewer -->
+  <div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="職人限時動態檢視器">
+    <div class="story-stage" id="storyStage">
+      <img class="story-bg" id="storyBgImg" src="" alt="" />
+      <div class="story-scrim"></div>
+      <div class="story-top">
+        <div class="story-progress" id="storyProgress"></div>
+        <div class="story-header">
+          <div class="story-author">
+            <img id="storyAvatar" src="assets/images/hero-lifestyle.jpg" alt="" />
+            <div><strong id="storyGroupTitle">限時優惠</strong><span id="storyGroupSub">ARTISAN STORIES</span></div>
+          </div>
+          <button type="button" class="story-close" id="closeStoryBtn" aria-label="關閉限動">×</button>
+        </div>
+      </div>
+      <div class="story-tap-zones">
+        <div id="storyPrevZone" aria-label="上一頁"></div>
+        <div id="storyNextZone" aria-label="下一頁"></div>
+      </div>
+      <div class="story-bottom">
+        <span class="story-tag" id="storyTag">MONTHLY OFFER</span>
+        <h3 class="story-title" id="storyTitle"></h3>
+        <p class="story-desc" id="storyDesc"></p>
+        <div class="story-cta-row">
+          <button type="button" class="story-cta-btn" id="storyCtaBtn">立即預約 →</button>
+          <button type="button" class="story-nav-pill" id="storyNextGroupBtn">下則 ▸</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop & Bottom Sheets -->
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+  <div class="bottom-sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuSheetTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="menuSheetTitle">職人目錄 Index</h3>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="關閉選單">×</button>
+    </div>
+    <div class="drawer-list" id="drawerMenuLinks"></div>
+    <div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+      <button type="button" class="btn btn--outline" data-open-cms>⚙ 老闆後台</button>
+      <button type="button" class="btn btn--seal" data-open-booking="預約專業驗光">預約驗光</button>
+    </div>
+  </div>
+
+  <div class="bottom-sheet" id="lookSheet" role="dialog" aria-modal="true" aria-labelledby="lookSheetTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="lookSheetTitle">鏡框詳情</h3>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="關閉詳情">×</button>
+    </div>
+    <div class="detail-hero"><img id="lookDetailImg" src="assets/images/frame-rosegold-front.jpg" alt="" /></div>
+    <p id="lookDetailDesc" style="font-size: 13px; line-height: 1.75; color: var(--ink-secondary);"></p>
+    <div class="detail-specs" id="lookDetailSpecs"></div>
+    <button type="button" class="btn btn--primary" style="width: 100%;" id="lookBookBtn">預約到店試戴此系列 →</button>
+  </div>
+
+  <div class="bottom-sheet" id="bookingSheet" role="dialog" aria-modal="true" aria-labelledby="bookingSheetTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 id="bookingSheetTitle">預約驗光・線上諮詢</h3>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="關閉預約視窗">×</button>
+    </div>
+
+    <form id="bookingForm">
+      <div class="form-group">
+        <span class="form-label">想預約的服務項目</span>
+        <div class="chip-select" id="serviceChips"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="bookName">您的稱呼</label>
+        <input class="form-control" id="bookName" type="text" placeholder="例如：林小姐 / 陳先生" required />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label class="form-label" for="bookDate">希望日期</label>
+          <input class="form-control" id="bookDate" type="date" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bookSlot">希望時段</label>
+          <select class="form-control" id="bookSlot"></select>
+        </div>
+      </div>
+      <div class="holiday-warn" id="holidayWarn"></div>
+      <div class="form-group" style="margin-top: 8px;">
+        <label class="form-label" for="bookNote">度數或備註（選填）</label>
+        <input class="form-control" id="bookNote" type="text" placeholder="例如：近視約 750 度、想試戴玫瑰金細框" />
+      </div>
+      <button type="submit" class="btn btn--seal" style="width: 100%;">產生專屬預約單</button>
+    </form>
+
+    <div class="booking-result" id="bookingResult">
+      <pre id="bookingSummaryText"></pre>
+      <div id="bookingActionBtns" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- Pro Visual CMS Workbench (電腦自動左編輯右預覽雙欄 / 手機全螢幕抽屜) -->
+  <div class="cms-modal" id="cmsModal" role="dialog" aria-modal="true" aria-labelledby="cmsTitle">
+    <div class="cms-shell">
+      <div class="cms-header">
+        <div>
+          <h2 id="cmsTitle">職人眼鏡・Pro 雙欄內容工作台</h2>
+          <div class="cms-mode-badge" id="cmsModeBadge">● 偵測本機存檔服務中...</div>
+        </div>
+        <button type="button" class="story-close" id="closeCmsBtn" aria-label="關閉工作台">×</button>
+      </div>
+
+      <div class="cms-tabs no-scrollbar" id="cmsTabs" role="tablist">
+        <button type="button" class="cms-tab is-active" data-cms-tab="stories">限動 Stories</button>
+        <button type="button" class="cms-tab" data-cms-tab="design">外觀與特效</button>
+        <button type="button" class="cms-tab" data-cms-tab="general">公告與門市</button>
+        <button type="button" class="cms-tab" data-cms-tab="lookbook">鏡框畫冊</button>
+        <button type="button" class="cms-tab" data-cms-tab="plans">配鏡方案</button>
+        <button type="button" class="cms-tab" data-cms-tab="atelier">空間與光學</button>
+        <button type="button" class="cms-tab" data-cms-tab="contacts">彩拋與口碑</button>
+        <button type="button" class="cms-tab" data-cms-tab="cloud">☁️ 雲端直存</button>
+        <button type="button" class="cms-tab" data-cms-tab="security">安全與時光機</button>
+      </div>
+
+      <div class="cms-body" id="cmsBody"></div>
+
+      <div class="cms-footer">
+        <button type="button" class="btn btn--seal" id="cmsSaveBtn">儲存並發布</button>
+        <button type="button" class="btn btn--outline" id="cmsExportBtn">匯出設定檔</button>
+        <button type="button" class="btn btn--outline" id="cmsResetBtn" title="還原初始內容">還原</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Filter Studio & Media Library Modal -->
+  <div class="studio-modal" id="imageStudioModal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+    <div class="studio-dialog">
+      <div class="studio-head">
+        <h3 id="studioTitle">圖片素材庫 × 日韓濾鏡工作坊</h3>
+        <button type="button" class="story-close" id="closeStudioBtn" aria-label="關閉圖片工作坊">×</button>
+      </div>
+      <div class="studio-tabs">
+        <button type="button" class="studio-tab is-active" data-studio-tab="library">店內圖片素材庫</button>
+        <button type="button" class="studio-tab" data-studio-tab="upload">上傳新照＋日韓濾鏡</button>
+      </div>
+      <div class="studio-body" id="studioBody"></div>
+    </div>
+  </div>
+
+  <!-- Boss PIN Lock Modal -->
+  <div class="pin-modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-dialog">
+      <div style="font-size:24px; margin-bottom:6px;">🔐</div>
+      <h3 id="pinTitle">老闆專屬管理驗證</h3>
+      <p>請輸入管理員 PIN 碼以開啟內容工作台</p>
+      <form id="pinForm">
+        <input type="password" inputmode="numeric" maxlength="8" class="pin-input" id="pinInput" placeholder="••••" autocomplete="off" required />
+        <div id="pinError" style="color:var(--accent-seal); font-size:11.5px; margin-top:8px; min-height:16px;"></div>
+        <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-top:10px;">
+          <button type="button" class="btn btn--outline" id="cancelPinBtn">取消</button>
+          <button type="submit" class="btn btn--primary">解鎖進入</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="scripts/cloud-adapter.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/cms.js"></script>
+</body>
+</html>

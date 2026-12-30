@@ -1,0 +1,296 @@
+/* =========================================================
+   Artisan Optical 職人眼鏡 — Design Tokens
+   11 套「東京 × 首爾 × 極簡無印」日韓街區主題色票系統
+   ========================================================= */
+
+:root,
+[data-theme="birch-red"] {
+  /* 1. 表參道・樺木朱紅（預設日系原木精品） */
+  --bg-canvas: #ebe6dd;
+  --bg-paper: #f7f4ee;
+  --bg-surface: #fdfcfa;
+  --bg-wood-soft: #efe9de;
+  --bg-wood-warm: #e4dac9;
+  --bg-dark: #191816;
+  --bg-dark-elevated: #252320;
+
+  --ink-primary: #1a1917;
+  --ink-secondary: #5e5850;
+  --ink-muted: #8c847a;
+  --ink-inverse: #f7f4ee;
+
+  --accent-seal: #c83e2b;
+  --accent-seal-soft: rgba(200, 62, 43, 0.12);
+  --accent-navy: #273a52;
+  --accent-navy-soft: rgba(39, 58, 82, 0.08);
+  --accent-amber: #b88454;
+  --accent-rose: #d99b9b;
+
+  --line-subtle: rgba(26, 25, 23, 0.1);
+  --line-strong: rgba(26, 25, 23, 0.22);
+  --line-light: rgba(247, 244, 238, 0.16);
+
+  --font-serif-tc: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans-tc: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  --font-round-tc: "Zen Maru Gothic", "Noto Sans TC", sans-serif;
+  --font-mincho-jp: "Shippori Mincho", "Noto Serif TC", serif;
+  --font-editorial: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+  --font-mono: "Space Mono", "SFMono-Regular", Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 10px 30px -12px rgba(26, 25, 23, 0.12);
+  --shadow-float: 0 14px 36px -8px rgba(26, 25, 23, 0.22);
+  --shadow-phone: 0 32px 80px -20px rgba(26, 25, 23, 0.28), 0 0 0 1px rgba(26, 25, 23, 0.08);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --mobile-max-w: 430px;
+  --gutter: 20px;
+}
+
+/* 2. 極簡無印・原色亞麻 (MUJI Minimal Linen) */
+[data-theme="muji-linen"] {
+  --bg-canvas: #e9e6de;
+  --bg-paper: #f6f5f1;
+  --bg-surface: #fcfbf9;
+  --bg-wood-soft: #ece9e1;
+  --bg-wood-warm: #dfd9cc;
+  --bg-dark: #242321;
+  --bg-dark-elevated: #312f2c;
+
+  --ink-primary: #222220;
+  --ink-secondary: #5c5a55;
+  --ink-muted: #8b8880;
+  --ink-inverse: #f6f5f1;
+
+  --accent-seal: #7f0019;
+  --accent-seal-soft: rgba(127, 0, 25, 0.1);
+  --accent-navy: #4b473f;
+  --accent-navy-soft: rgba(75, 71, 63, 0.08);
+  --accent-amber: #a89678;
+  --accent-rose: #c79a9d;
+
+  --line-subtle: rgba(34, 34, 32, 0.12);
+  --line-strong: rgba(34, 34, 32, 0.26);
+}
+
+/* 3. 聖水洞・極簡冷灰藍 (Seoul Slate) */
+[data-theme="seoul-slate"] {
+  --bg-canvas: #e4e8ec;
+  --bg-paper: #f4f6f8;
+  --bg-surface: #ffffff;
+  --bg-wood-soft: #e9eef2;
+  --bg-wood-warm: #d9e1e8;
+  --bg-dark: #161c24;
+  --bg-dark-elevated: #202935;
+
+  --ink-primary: #141920;
+  --ink-secondary: #4e5a68;
+  --ink-muted: #7c8997;
+  --ink-inverse: #f4f6f8;
+
+  --accent-seal: #2b547e;
+  --accent-seal-soft: rgba(43, 84, 126, 0.12);
+  --accent-navy: #1c3148;
+  --accent-navy-soft: rgba(28, 49, 72, 0.09);
+  --accent-amber: #7d92a6;
+  --accent-rose: #9db7d1;
+}
+
+/* 4. 漢南洞・燕麥拿鐵奶油 (Hannam Oat Latte) */
+[data-theme="hannam-oat"] {
+  --bg-canvas: #e8e0d4;
+  --bg-paper: #f6f1e8;
+  --bg-surface: #fdfaf5;
+  --bg-wood-soft: #ede5d8;
+  --bg-wood-warm: #e0d4c2;
+  --bg-dark: #2c241e;
+  --bg-dark-elevated: #3a3028;
+
+  --ink-primary: #2a221c;
+  --ink-secondary: #6c5d50;
+  --ink-muted: #9a8b7d;
+  --ink-inverse: #f6f1e8;
+
+  --accent-seal: #8c5a3c;
+  --accent-seal-soft: rgba(140, 90, 60, 0.14);
+  --accent-navy: #5c4638;
+  --accent-navy-soft: rgba(92, 70, 56, 0.09);
+  --accent-amber: #c2986b;
+  --accent-rose: #d9b49c;
+}
+
+/* 5. 京都・抹茶苔原和風 (Kyoto Matcha) */
+[data-theme="kyoto-matcha"] {
+  --bg-canvas: #e3e6de;
+  --bg-paper: #f4f5f0;
+  --bg-surface: #fbfcf9;
+  --bg-wood-soft: #e8ece2;
+  --bg-wood-warm: #d9e0d0;
+  --bg-dark: #1d261e;
+  --bg-dark-elevated: #273429;
+
+  --ink-primary: #1b241c;
+  --ink-secondary: #4f5e51;
+  --ink-muted: #7f8e81;
+  --ink-inverse: #f4f5f0;
+
+  --accent-seal: #3e6045;
+  --accent-seal-soft: rgba(62, 96, 69, 0.14);
+  --accent-navy: #294230;
+  --accent-navy-soft: rgba(41, 66, 48, 0.1);
+  --accent-amber: #a88754;
+  --accent-rose: #a8bfa4;
+}
+
+/* 6. 代官山・奶油櫻花粉 (Sakura Cream) */
+[data-theme="sakura-cream"] {
+  --bg-canvas: #efe5e4;
+  --bg-paper: #fbf6f5;
+  --bg-surface: #fffdfc;
+  --bg-wood-soft: #f5eae8;
+  --bg-wood-warm: #ead9d6;
+  --bg-dark: #2a2022;
+  --bg-dark-elevated: #382b2e;
+
+  --ink-primary: #261d1f;
+  --ink-secondary: #6c595d;
+  --ink-muted: #9b868b;
+  --ink-inverse: #fbf6f5;
+
+  --accent-seal: #c25b6e;
+  --accent-seal-soft: rgba(194, 91, 110, 0.13);
+  --accent-navy: #5c4352;
+  --accent-navy-soft: rgba(92, 67, 82, 0.09);
+  --accent-amber: #c99288;
+  --accent-rose: #e6aeb8;
+}
+
+/* 7. 原宿・Y2K 銀灰機能藍 (Harajuku Y2K) */
+[data-theme="harajuku-y2k"] {
+  --bg-canvas: #dfe3ea;
+  --bg-paper: #f1f3f7;
+  --bg-surface: #ffffff;
+  --bg-wood-soft: #e6eaf1;
+  --bg-wood-warm: #d4dce8;
+  --bg-dark: #111521;
+  --bg-dark-elevated: #1b2236;
+
+  --ink-primary: #101420;
+  --ink-secondary: #4c5569;
+  --ink-muted: #7d879c;
+  --ink-inverse: #f1f3f7;
+
+  --accent-seal: #2648ff;
+  --accent-seal-soft: rgba(38, 72, 255, 0.12);
+  --accent-navy: #14256e;
+  --accent-navy-soft: rgba(20, 37, 110, 0.1);
+  --accent-amber: #6d7ea6;
+  --accent-rose: #8ea5ff;
+}
+
+/* 8. 中目黑・赤陶咖啡館 (Nakameguro Clay) */
+[data-theme="nakameguro-clay"] {
+  --bg-canvas: #eadfd6;
+  --bg-paper: #f7f0ea;
+  --bg-surface: #fefbf8;
+  --bg-wood-soft: #efe3d8;
+  --bg-wood-warm: #e2d1c1;
+  --bg-dark: #261b17;
+  --bg-dark-elevated: #362721;
+
+  --ink-primary: #261a15;
+  --ink-secondary: #6b5348;
+  --ink-muted: #998175;
+  --ink-inverse: #f7f0ea;
+
+  --accent-seal: #b8563a;
+  --accent-seal-soft: rgba(184, 86, 58, 0.14);
+  --accent-navy: #5c372b;
+  --accent-navy-soft: rgba(92, 55, 43, 0.1);
+  --accent-amber: #c78658;
+  --accent-rose: #dfa490;
+}
+
+/* 9. 濟州島・海鹽薄荷清透 (Jeju Sea Salt) */
+[data-theme="jeju-salt"] {
+  --bg-canvas: #e1ecea;
+  --bg-paper: #f3f8f7;
+  --bg-surface: #fcfefe;
+  --bg-wood-soft: #e6f0ee;
+  --bg-wood-warm: #d4e4e1;
+  --bg-dark: #172726;
+  --bg-dark-elevated: #213735;
+
+  --ink-primary: #162625;
+  --ink-secondary: #4e6967;
+  --ink-muted: #7d9996;
+  --ink-inverse: #f3f8f7;
+
+  --accent-seal: #2f736d;
+  --accent-seal-soft: rgba(47, 115, 109, 0.13);
+  --accent-navy: #1f4d49;
+  --accent-navy-soft: rgba(31, 77, 73, 0.1);
+  --accent-amber: #82a69c;
+  --accent-rose: #98cbc4;
+}
+
+/* 10. 銀座・週年慶深墨金 (Noir Gold) */
+[data-theme="noir-gold"] {
+  --bg-canvas: #e5e1d8;
+  --bg-paper: #f5f2eb;
+  --bg-surface: #fcfbf7;
+  --bg-wood-soft: #ece6d9;
+  --bg-wood-warm: #ded5c3;
+  --bg-dark: #151411;
+  --bg-dark-elevated: #22201b;
+
+  --ink-primary: #171613;
+  --ink-secondary: #585349;
+  --ink-muted: #8a8274;
+  --ink-inverse: #f5f2eb;
+
+  --accent-seal: #9c7232;
+  --accent-seal-soft: rgba(156, 114, 50, 0.13);
+  --accent-navy: #2a261f;
+  --accent-navy-soft: rgba(42, 38, 31, 0.09);
+  --accent-amber: #b88c46;
+  --accent-rose: #d9bd8a;
+}
+
+/* 11. 清潭洞・深夜暗黑精品模式 (Midnight Noir Dark Mode) */
+[data-theme="midnight-noir"] {
+  --bg-canvas: #090908;
+  --bg-paper: #121210;
+  --bg-surface: #1b1a17;
+  --bg-wood-soft: #171614;
+  --bg-wood-warm: #24211d;
+  --bg-dark: #f2ede4;
+  --bg-dark-elevated: #22201c;
+
+  --ink-primary: #f3efe7;
+  --ink-secondary: #b7afa4;
+  --ink-muted: #7f786f;
+  --ink-inverse: #141311;
+
+  --accent-seal: #df5b47;
+  --accent-seal-soft: rgba(223, 91, 71, 0.18);
+  --accent-navy: #7ca2c9;
+  --accent-navy-soft: rgba(124, 162, 201, 0.14);
+  --accent-amber: #cfa06a;
+  --accent-rose: #e3a7a7;
+
+  --line-subtle: rgba(243, 239, 231, 0.11);
+  --line-strong: rgba(243, 239, 231, 0.24);
+  --line-light: rgba(243, 239, 231, 0.14);
+
+  --shadow-soft: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 16px 40px -8px rgba(0, 0, 0, 0.72);
+  --shadow-phone: 0 32px 84px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(243, 239, 231, 0.1);
+}

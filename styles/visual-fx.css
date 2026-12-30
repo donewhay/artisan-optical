@@ -1,0 +1,455 @@
+/* =========================================================
+   Artisan Optical V4.0 — 日韓全系列視覺與特效系統
+   11 套街區色票(含極簡無印)、6 首頁版型、4 畫冊版型、6 遮罩、
+   3 卡片質感、5 日韓字體、文字排版微調與 9 大光學氛圍特效
+   ========================================================= */
+
+/* ---------- 1. Dark Mode Fine Polish ---------- */
+[data-theme="midnight-noir"] .top-bar { background: rgba(18, 18, 16, 0.84); }
+[data-theme="midnight-noir"] .announce-bar { background: #23211d; color: #f3efe7; border-bottom: 1px solid rgba(243, 239, 231, 0.08); }
+[data-theme="midnight-noir"] .iris-studio { background: #0d0d0b; color: #f3efe7; }
+[data-theme="midnight-noir"] .iris-studio .sec-head__en,
+[data-theme="midnight-noir"] .iris-studio .iris-info__desc,
+[data-theme="midnight-noir"] .iris-studio .iris-info__specs { color: rgba(243, 239, 231, 0.72); }
+[data-theme="midnight-noir"] .iris-stage { background: #181714; }
+[data-theme="midnight-noir"] .floating-dock { background: rgba(28, 27, 24, 0.9); border-color: rgba(243, 239, 231, 0.16); }
+[data-theme="midnight-noir"] .dock-item { color: rgba(243, 239, 231, 0.65); }
+[data-theme="midnight-noir"] .dock-item.is-active { color: #ffffff; background: rgba(243, 239, 231, 0.14); }
+[data-theme="midnight-noir"] .dock-item--cta { background: var(--accent-seal); color: #ffffff; }
+[data-theme="midnight-noir"] .hero__seal-stamp,
+[data-theme="midnight-noir"] .btn--seal,
+[data-theme="midnight-noir"] .cms-upload-label { color: #ffffff; }
+[data-theme="midnight-noir"] .atelier-photo--note { background: #24221e; color: #f3efe7; }
+[data-theme="midnight-noir"] .lab-tab.is-active { background: var(--accent-seal); }
+[data-theme="midnight-noir"] .lab-tab.is-active .lab-tab__name,
+[data-theme="midnight-noir"] .lab-tab.is-active .lab-tab__code { color: #ffffff; }
+[data-theme="midnight-noir"] .vector-map-box { filter: invert(0.88) hue-rotate(180deg) contrast(0.92); }
+[data-theme="midnight-noir"] .cms-header,
+[data-theme="midnight-noir"] .studio-head { background: #1e1d1a; color: #f3efe7; border-bottom: 1px solid rgba(243, 239, 231, 0.12); }
+[data-theme="midnight-noir"] .cms-tab.is-active,
+[data-theme="midnight-noir"] .filter-preset-btn.is-active,
+[data-theme="midnight-noir"] .seg-pill.is-active { background: var(--accent-seal); border-color: var(--accent-seal); color: #ffffff; }
+
+/* ---------- 2. Background Texture Modes ---------- */
+[data-texture="clean"] .mobile-shell::before { opacity: 0; }
+[data-texture="grid"] .mobile-shell::before {
+  opacity: 1;
+  background-image:
+    linear-gradient(to right, rgba(26, 25, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 25, 23, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+[data-theme="midnight-noir"][data-texture="grid"] .mobile-shell::before {
+  background-image:
+    linear-gradient(to right, rgba(243, 239, 231, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 239, 231, 0.045) 1px, transparent 1px);
+}
+
+/* ---------- 3. Global Radius, Spacing & Card Styles ---------- */
+[data-radius="sharp"] { --radius-sm: 2px; --radius-md: 4px; --radius-lg: 4px; }
+[data-radius="sharp"] .hero__inset-card,
+[data-radius="sharp"] .atelier-photo,
+[data-radius="sharp"] .atelier-photo--mini,
+[data-radius="sharp"] .atelier-photo--note,
+[data-radius="sharp"] .vector-map-box,
+[data-radius="sharp"] .thickness-meter,
+[data-radius="sharp"] .index-pill,
+[data-radius="sharp"] .btn { border-radius: 4px; }
+[data-radius="pill"] { --radius-sm: 16px; --radius-md: 26px; --radius-lg: 34px; }
+
+[data-spacing="compact"] .section { padding-top: 28px; padding-bottom: 28px; }
+[data-spacing="gallery"] .section { padding-top: 64px; padding-bottom: 64px; }
+
+/* Card Surface Styles: wireframe (極簡無印／出版物純線框) & glass (韓系毛玻璃) */
+[data-card-style="wireframe"] .lab-card,
+[data-card-style="wireframe"] .look-card,
+[data-card-style="wireframe"] .rx-ticket,
+[data-card-style="wireframe"] .review-card,
+[data-card-style="wireframe"] .store-hero-card,
+[data-card-style="wireframe"] .hero__inset-card,
+[data-card-style="wireframe"] .lens-brands {
+  box-shadow: none !important;
+  border: 1px solid var(--ink-primary) !important;
+  background: var(--bg-paper);
+}
+
+[data-card-style="glass"] .lab-card,
+[data-card-style="glass"] .look-card,
+[data-card-style="glass"] .rx-ticket,
+[data-card-style="glass"] .review-card,
+[data-card-style="glass"] .store-hero-card,
+[data-card-style="glass"] .hero__inset-card {
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+}
+
+[data-theme="midnight-noir"][data-card-style="glass"] .lab-card,
+[data-theme="midnight-noir"][data-card-style="glass"] .look-card,
+[data-theme="midnight-noir"][data-card-style="glass"] .rx-ticket,
+[data-theme="midnight-noir"][data-card-style="glass"] .review-card,
+[data-theme="midnight-noir"][data-card-style="glass"] .store-hero-card {
+  background: rgba(34, 33, 29, 0.62);
+  border-color: rgba(243, 239, 231, 0.16);
+}
+
+/* ---------- 4. 6 Frame Mask Shapes ---------- */
+[data-mask="rounded"] .hero__arch-frame { border-radius: 26px; }
+[data-mask="rounded"] .look-card { border-radius: 24px; }
+
+[data-mask="square"] .hero__arch-frame { border-radius: 3px; }
+[data-mask="square"] .look-card { border-radius: 3px; }
+
+[data-mask="capsule"] .hero__arch-frame { border-radius: 999px; aspect-ratio: 3 / 4.2; }
+[data-mask="capsule"] .look-card__media { border-radius: 999px 999px 18px 18px; margin: 8px 8px 0; }
+
+[data-mask="polaroid"] .hero__arch-frame {
+  border-radius: 4px;
+  padding: 10px 10px 34px;
+  background: #ffffff;
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-float);
+}
+[data-mask="polaroid"] .hero__arch-frame::after { display: none; }
+[data-mask="polaroid"] .look-card {
+  border-radius: 4px;
+  padding: 8px 8px 4px;
+  background: #ffffff;
+}
+[data-theme="midnight-noir"][data-mask="polaroid"] .hero__arch-frame,
+[data-theme="midnight-noir"][data-mask="polaroid"] .look-card { background: #23221e; }
+
+[data-mask="cut-corner"] .hero__arch-frame {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+[data-mask="cut-corner"] .look-card__media {
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* ---------- 5. 5 日韓字體組合 + 字距 + 對齊 + 3 種高光樣式 ---------- */
+[data-font="sans"] .hero__zh-title,
+[data-font="sans"] .sec-head__zh,
+[data-font="sans"] .look-card__title,
+[data-font="sans"] .rx-ticket__name,
+[data-font="sans"] .craft-step__title,
+[data-font="sans"] .iris-info__name,
+[data-font="sans"] .store-title-row h3,
+[data-font="sans"] .brand-mark__zh { font-family: var(--font-sans-tc); font-weight: 500; }
+
+[data-font="rounded"] .hero__zh-title,
+[data-font="rounded"] .sec-head__zh,
+[data-font="rounded"] .look-card__title,
+[data-font="rounded"] .rx-ticket__name,
+[data-font="rounded"] .craft-step__title,
+[data-font="rounded"] .iris-info__name,
+[data-font="rounded"] .store-title-row h3,
+[data-font="rounded"] .brand-mark__zh,
+[data-font="rounded"] .mobile-shell { font-family: var(--font-round-tc); }
+
+[data-font="editorial-mix"] .hero__zh-title,
+[data-font="editorial-mix"] .sec-head__zh,
+[data-font="editorial-mix"] .look-card__title,
+[data-font="editorial-mix"] .rx-ticket__name,
+[data-font="editorial-mix"] .brand-mark__zh {
+  font-family: var(--font-mincho-jp);
+  font-weight: 500;
+}
+
+[data-font="bold-brutal"] .hero__zh-title,
+[data-font="bold-brutal"] .sec-head__zh,
+[data-font="bold-brutal"] .look-card__title,
+[data-font="bold-brutal"] .rx-ticket__name {
+  font-family: var(--font-sans-tc);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+[data-font="bold-brutal"] .hero__headline {
+  font-family: var(--font-sans-tc);
+  font-weight: 800;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* 標題字距微調 */
+[data-tracking="tight"] .sec-head__zh,
+[data-tracking="tight"] .look-card__title { letter-spacing: 0.01em; }
+[data-tracking="airy"] .sec-head__zh,
+[data-tracking="airy"] .look-card__title,
+[data-tracking="airy"] .rx-ticket__name { letter-spacing: 0.18em; }
+[data-tracking="airy"] .hero__zh-title { letter-spacing: 0.34em; }
+
+/* 文字對齊 */
+[data-align="center"] .hero__statement,
+[data-align="center"] .site-footer { text-align: center; }
+[data-align="center"] .footer-links { justify-content: center; }
+[data-align="center"] .sec-head {
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+  gap: 4px;
+}
+[data-align="center"] .sec-head__meta { border-bottom: none; align-items: center; }
+
+/* 閱讀字級倍率 */
+.mobile-shell { font-size: calc(16px * var(--font-scale, 1)); }
+.hero__lead, .rx-ticket__content, .craft-step__desc, .faq-answer, .review-quote, .iris-info__desc, .look-card__desc {
+  font-size: calc(1em * 0.82);
+}
+
+/* 3 種 ==重點字== 高光樣式 */
+.hl-mark {
+  background: linear-gradient(transparent 56%, var(--accent-seal-soft) 56%, var(--accent-seal-soft) 94%, transparent 94%);
+  color: var(--ink-primary);
+  padding: 0 3px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+[data-highlight="pill"] .hl-mark {
+  background: var(--accent-seal);
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.94em;
+}
+
+[data-highlight="wave"] .hl-mark {
+  background: none;
+  color: var(--accent-seal);
+  text-decoration: underline wavy var(--accent-seal);
+  text-underline-offset: 4px;
+}
+
+/* ---------- 6. 6 種日韓非典型首頁版型 ---------- */
+/* B: 韓系滿版畫報 (poster) */
+[data-hero-layout="poster"] .hero { padding-top: 12px; }
+[data-hero-layout="poster"] .hero__grid { display: block; }
+[data-hero-layout="poster"] .hero__vertical-col {
+  position: absolute; top: 16px; left: 16px; z-index: 6;
+  padding: 10px 8px; border-radius: 14px;
+  background: rgba(20, 19, 17, 0.56); backdrop-filter: blur(10px); gap: 8px;
+}
+[data-hero-layout="poster"] .hero__zh-title { font-size: 26px; color: #fdfcfa; letter-spacing: 0.16em; }
+[data-hero-layout="poster"] .hero__vertical-sub { display: none; }
+[data-hero-layout="poster"] .hero__collage { padding-bottom: 24px; }
+[data-hero-layout="poster"] .hero__arch-frame { aspect-ratio: 4 / 4.8; border-radius: 22px; }
+[data-hero-layout="poster"] .hero__inset-card { left: 14px; bottom: 0; width: 58%; }
+[data-hero-layout="poster"] .hero__orb-badge { right: 14px; bottom: 6px; }
+
+/* C: 東京建築雙欄 / 極簡無印首選 (split) */
+[data-hero-layout="split"] .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: stretch; }
+[data-hero-layout="split"] .hero__vertical-col {
+  order: 2; background: var(--bg-wood-soft); border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md); padding: 16px 10px; justify-content: space-between;
+}
+[data-hero-layout="split"] .hero__zh-title { font-size: 34px; }
+[data-hero-layout="split"] .hero__collage { order: 1; padding-bottom: 0; display: flex; flex-direction: column; gap: 10px; }
+[data-hero-layout="split"] .hero__arch-frame { aspect-ratio: 3 / 3.5; }
+[data-hero-layout="split"] .hero__inset-card { position: relative; left: auto; bottom: auto; width: 100%; box-shadow: var(--shadow-soft); }
+[data-hero-layout="split"] .hero__orb-badge { display: none; }
+
+/* D: 日本 Popeye / BRUTUS 雜誌刊頭風 (editorial) */
+[data-hero-layout="editorial"] .hero__grid { display: flex; flex-direction: column; gap: 12px; }
+[data-hero-layout="editorial"] .hero__vertical-col {
+  flex-direction: row; align-items: center; justify-content: space-between;
+  width: 100%; padding: 8px 0; border-top: 2px solid var(--ink-primary); border-bottom: 1px solid var(--ink-primary);
+}
+[data-hero-layout="editorial"] .hero__seal-stamp { writing-mode: horizontal-tb; padding: 5px 8px; }
+[data-hero-layout="editorial"] .hero__zh-title { writing-mode: horizontal-tb; font-size: 30px; letter-spacing: 0.24em; }
+[data-hero-layout="editorial"] .hero__vertical-sub { writing-mode: horizontal-tb; border-top: none; padding-top: 0; }
+[data-hero-layout="editorial"] .hero__collage { padding-bottom: 34px; }
+[data-hero-layout="editorial"] .hero__arch-frame { aspect-ratio: 16 / 14; }
+[data-hero-layout="editorial"] .hero__inset-card { left: auto; right: 12px; bottom: 0; width: 56%; }
+[data-hero-layout="editorial"] .hero__orb-badge { left: 12px; right: auto; bottom: 6px; }
+
+/* E: 韓國藝廊雙圖錯位風 (gallery) */
+[data-hero-layout="gallery"] .hero__grid { grid-template-columns: 1fr 64px; gap: 14px; }
+[data-hero-layout="gallery"] .hero__vertical-col { order: 2; padding-top: 26px; }
+[data-hero-layout="gallery"] .hero__collage { order: 1; padding-bottom: 74px; }
+[data-hero-layout="gallery"] .hero__arch-frame { width: 88%; aspect-ratio: 4 / 5; }
+[data-hero-layout="gallery"] .hero__inset-card { left: auto; right: -46px; bottom: 0; width: 78%; }
+[data-hero-layout="gallery"] .hero__orb-badge { left: 0; right: auto; bottom: 14px; width: 66px; height: 66px; }
+
+/* F: 現代潮牌沉浸櫥窗卡 (card-deck) */
+[data-hero-layout="card-deck"] .hero {
+  margin: 12px var(--gutter) 8px;
+  padding: 18px 16px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+}
+[data-hero-layout="card-deck"] .hero__grid { grid-template-columns: 1fr; gap: 14px; }
+[data-hero-layout="card-deck"] .hero__vertical-col {
+  flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px;
+}
+[data-hero-layout="card-deck"] .hero__seal-stamp { writing-mode: horizontal-tb; padding: 4px 7px; }
+[data-hero-layout="card-deck"] .hero__zh-title { writing-mode: horizontal-tb; font-size: 26px; }
+[data-hero-layout="card-deck"] .hero__vertical-sub { display: none; }
+[data-hero-layout="card-deck"] .hero__collage { padding-bottom: 0; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; align-items: end; }
+[data-hero-layout="card-deck"] .hero__arch-frame { aspect-ratio: 3 / 3.6; }
+[data-hero-layout="card-deck"] .hero__inset-card { position: relative; left: auto; bottom: auto; width: 100%; box-shadow: none; }
+[data-hero-layout="card-deck"] .hero__orb-badge { display: none; }
+
+/* ---------- 7. 4 種選框畫冊版型 ---------- */
+/* masonry: 雙欄不規則瀑布流 */
+[data-lookbook-layout="masonry"] .lookbook-hint span:last-child,
+[data-lookbook-layout="showcase"] .lookbook-hint span:last-child,
+[data-lookbook-layout="compact-grid"] .lookbook-hint span:last-child { display: none; }
+
+[data-lookbook-layout="masonry"] .filmstrip,
+[data-lookbook-layout="compact-grid"] .filmstrip {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; overflow-x: visible; padding: 8px var(--gutter) 12px;
+}
+[data-lookbook-layout="masonry"] .look-card,
+[data-lookbook-layout="compact-grid"] .look-card { flex: none; width: 100%; }
+[data-lookbook-layout="masonry"] .look-card:nth-child(even) { margin-top: 22px; }
+[data-lookbook-layout="compact-grid"] .look-card:nth-child(even) { margin-top: 0; }
+[data-lookbook-layout="masonry"] .look-card__body,
+[data-lookbook-layout="compact-grid"] .look-card__body { padding: 11px 11px 13px; }
+[data-lookbook-layout="masonry"] .look-card__title,
+[data-lookbook-layout="compact-grid"] .look-card__title { font-size: 14px; }
+[data-lookbook-layout="masonry"] .look-card__desc,
+[data-lookbook-layout="compact-grid"] .look-card__desc {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* showcase: 全幅單欄展覽畫冊 */
+[data-lookbook-layout="showcase"] .filmstrip {
+  display: flex; flex-direction: column; gap: 16px; overflow-x: visible; padding: 8px var(--gutter) 12px;
+}
+[data-lookbook-layout="showcase"] .look-card { flex: none; width: 100%; margin-top: 0 !important; }
+[data-lookbook-layout="showcase"] .look-card__media { aspect-ratio: 16 / 10; }
+
+/* ---------- 8. 9 種日韓光學與氛圍微特效 ---------- */
+/* FX 1: 光學對焦進場 */
+[data-fx-focus="on"] .reveal {
+  filter: blur(6px);
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo), filter 0.72s var(--ease-out-expo);
+}
+[data-fx-focus="on"] .reveal.is-visible { filter: blur(0); transform: translateY(0) scale(1); }
+
+/* FX 3: 鏡片微流光按鈕 */
+[data-fx-sheen="on"] .btn--primary,
+[data-fx-sheen="on"] .btn--seal { position: relative; overflow: hidden; }
+[data-fx-sheen="on"] .btn--primary::after,
+[data-fx-sheen="on"] .btn--seal::after {
+  content: ""; position: absolute; top: -30%; left: -75%; width: 48%; height: 160%;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: skewX(-18deg); animation: lensSheen 5.2s ease-in-out infinite; pointer-events: none;
+}
+@keyframes lensSheen { 0%, 72% { left: -75%; } 100% { left: 135%; } }
+
+/* FX 4: 光學對焦開場動畫 */
+.splash-intro {
+  position: fixed; inset: 0; z-index: 200; background: var(--bg-paper);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.splash-intro.is-playing { opacity: 1; visibility: visible; pointer-events: auto; }
+.splash-intro__reticle {
+  position: relative; width: 112px; height: 112px; border-radius: 50%; border: 1px solid var(--line-strong);
+  display: grid; place-items: center; animation: reticleFocus 0.95s var(--ease-out-expo) forwards;
+}
+.splash-intro__reticle::before, .splash-intro__reticle::after { content: ""; position: absolute; background: var(--accent-seal); opacity: 0.45; }
+.splash-intro__reticle::before { width: 1px; height: 132px; }
+.splash-intro__reticle::after { width: 132px; height: 1px; }
+.splash-intro__zh { font-family: var(--font-serif-tc); font-size: 32px; font-weight: 600; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--ink-primary); animation: opticalUnblur 0.95s var(--ease-out-expo) forwards; }
+.splash-intro__meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em; color: var(--ink-muted); animation: opticalUnblur 0.95s var(--ease-out-expo) forwards; }
+@keyframes opticalUnblur { 0% { filter: blur(12px); opacity: 0.15; transform: scale(1.08); } 75%, 100% { filter: blur(0); opacity: 1; transform: scale(1); } }
+@keyframes reticleFocus { 0% { transform: scale(1.35) rotate(-18deg); opacity: 0.2; } 80%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+/* FX 5: 膠片呼吸慢放 (Ken Burns Drift) */
+[data-fx-kenburns="on"] .hero__arch-frame img {
+  animation: kenBurnsDrift 16s ease-in-out infinite alternate;
+}
+@keyframes kenBurnsDrift {
+  0% { transform: scale(1.02); }
+  100% { transform: scale(1.1); }
+}
+
+/* FX 6: 午後柔和環境光暈 (Ambient Aura Glow) */
+.ambient-aura {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; display: none;
+}
+[data-fx-aura="on"] .ambient-aura { display: block; }
+.ambient-aura__blob {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.22;
+  animation: auraFloat 14s ease-in-out infinite alternate;
+}
+.ambient-aura__blob--1 { width: 260px; height: 260px; top: 90px; right: -80px; background: var(--accent-rose); }
+.ambient-aura__blob--2 { width: 240px; height: 240px; top: 680px; left: -90px; background: var(--accent-amber); animation-delay: -5s; }
+@keyframes auraFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-22px, 34px) scale(1.15); }
+}
+
+/* FX 7: 光學鏡頭散景微光點 (Optical Bokeh) */
+.bokeh-layer {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; display: none;
+}
+[data-fx-bokeh="on"] .bokeh-layer { display: block; }
+.bokeh-dot {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72), transparent 70%);
+  opacity: 0.35; animation: bokehRise 12s linear infinite;
+}
+.bokeh-dot:nth-child(1) { width: 18px; height: 18px; left: 16%; top: 18%; animation-duration: 11s; }
+.bokeh-dot:nth-child(2) { width: 28px; height: 28px; left: 78%; top: 28%; animation-duration: 15s; animation-delay: -3s; }
+.bokeh-dot:nth-child(3) { width: 14px; height: 14px; left: 62%; top: 55%; animation-duration: 13s; animation-delay: -6s; }
+.bokeh-dot:nth-child(4) { width: 24px; height: 24px; left: 26%; top: 72%; animation-duration: 16s; animation-delay: -2s; }
+@keyframes bokehRise {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-28px) scale(1.2); opacity: 0.42; }
+}
+
+/* FX 8: 無限滑動品牌跑馬帶 (Editorial Marquee) */
+[data-fx-marquee="on"] .optical-ruler__track {
+  animation: rulerMarquee 22s linear infinite;
+}
+@keyframes rulerMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* FX 9: 頂部 2px 光學閱讀進度條 */
+.read-progress-bar {
+  position: sticky; top: 0; left: 0; height: 2.5px; width: 0%;
+  background: var(--accent-seal); z-index: 80;
+  transition: width 0.08s linear;
+  display: none;
+}
+[data-fx-readbar="on"] .read-progress-bar { display: block; }
+
+/* ---------- 9. CMS Controls (Presets Grid, Focal Grid, Seg Pills) ---------- */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.preset-btn {
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.2s ease;
+}
+
+.preset-btn:hover { border-color: var(--accent-seal); }
+.preset-btn:active { transform: scale(0.97); }
+.preset-btn strong { display: block; font-size: 12px; color: var(--ink-primary); }
+.preset-btn span { display: block; font-size: 10px; color: var(--ink-muted); margin-top: 2px; line-height: 1.4; }
+
+.focal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 116px; }
+.focal-dot-btn { height: 28px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--bg-paper); font-size: 10px; color: var(--ink-secondary); }
+.focal-dot-btn.is-active { background: var(--accent-seal); border-color: var(--accent-seal); color: #ffffff; }
+
+.seg-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg-pill { padding: 8px 5px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg-paper); font-size: 11px; text-align: center; color: var(--ink-secondary); }
+.seg-pill.is-active { background: var(--bg-dark); border-color: var(--bg-dark); color: var(--ink-inverse); font-weight: 600; }
