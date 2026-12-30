@@ -1934,15 +1934,18 @@
 /* Toast 提示 */
 .toast {
   position: fixed;
-  top: 68px;
+  top: 22px;
   left: 50%;
-  transform: translate(-50%, -14px);
-  z-index: 95;
-  padding: 9px 16px;
-  border-radius: var(--radius-pill);
+  transform: translate(-50%, -18px);
+  z-index: 300;
+  max-width: min(92vw, 420px);
+  padding: 11px 18px;
+  border-radius: 16px;
   background: var(--bg-dark);
   color: var(--bg-surface);
-  font-size: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;

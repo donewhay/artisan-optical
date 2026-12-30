@@ -1607,24 +1607,43 @@
   // -------------------------------------------------------
   // Footer Actions: Save / Export / Reset
   // -------------------------------------------------------
+  const cmsPublishBar = document.getElementById("cmsPublishBar");
+
+  function setPublishBar(type, text) {
+    if (!cmsPublishBar) return;
+    cmsPublishBar.className = "cms-publish-bar" + (type ? ` is-${type}` : "");
+    cmsPublishBar.textContent = text || "";
+  }
+
   cmsSaveBtn.addEventListener("click", async () => {
     const data = window.ArtisanApp.getData();
     saveLocalSnapshot(data);
     const oldText = cmsSaveBtn.textContent;
     cmsSaveBtn.disabled = true;
     cmsSaveBtn.textContent = storageMode === "github" ? "☁️ 發布中..." : "儲存中...";
+    setPublishBar(
+      "info",
+      storageMode === "github"
+        ? "⏳ 正在將最新設定推送至 GitHub 雲端，請稍候 2–3 秒..."
+        : "⏳ 正在儲存設定..."
+    );
 
     try {
       const result = await window.ArtisanCloud.saveSiteData(data);
       if (result.ok) {
         localStorage.removeItem(window.ArtisanApp.STORAGE_KEY);
+        const shaNote = result.commitSha ? `（版本 #${result.commitSha}）` : "";
+        setPublishBar("ok", `${result.message}${shaNote}`);
       } else {
         window.ArtisanApp.applyData(data, true);
+        setPublishBar("info", result.message);
       }
       window.ArtisanApp.showToast(result.message);
       if (activeTab === "security") loadAndRenderHistory();
     } catch (err) {
-      window.ArtisanApp.showToast(`發布失敗：${err.message}`);
+      const errMsg = `❌ 發布失敗：${err.message}`;
+      setPublishBar("err", errMsg);
+      window.ArtisanApp.showToast(errMsg);
     } finally {
       cmsSaveBtn.disabled = false;
       cmsSaveBtn.textContent = oldText;

@@ -63,7 +63,7 @@
       },
       options.headers || {}
     );
-    const res = await fetch(url, Object.assign({}, options, { headers }));
+    const res = await fetch(url, Object.assign({ cache: "no-store" }, options, { headers }));
     const text = await res.text();
     let json = null;
     try {
@@ -72,8 +72,17 @@
       json = { raw: text };
     }
     if (!res.ok) {
-      const msg = (json && json.message) || `GitHub API 錯誤 (${res.status})`;
-      throw new Error(msg);
+      const rawMsg = (json && json.message) || `GitHub API 錯誤 (${res.status})`;
+      if (res.status === 401) {
+        throw new Error("Token 無效或已過期，請重新貼上正確的 github_pat_ 金鑰。");
+      }
+      if (res.status === 403 || /not accessible/i.test(rawMsg)) {
+        throw new Error("Token 缺少寫入權限！請回 GitHub Token 設定，確認已勾選 artisan-optical 並將「Contents」設為 Read and write。");
+      }
+      if (res.status === 404) {
+        throw new Error("找不到倉庫或分支，請確認帳號(donewhay)、倉庫名(artisan-optical)與分支(main)拼字正確。");
+      }
+      throw new Error(`${rawMsg} (HTTP ${res.status})`);
     }
     return json;
   }
@@ -82,18 +91,18 @@
     try {
       const info = await ghRequest(
         cfg,
-        `/contents/${filePath}?ref=${encodeURIComponent(cfg.branch || "main")}`
+        `/contents/${filePath}?ref=${encodeURIComponent(cfg.branch || "main")}&_t=${Date.now()}`
       );
       return info && info.sha ? info.sha : null;
     } catch (err) {
-      if (String(err.message).includes("Not Found") || String(err.message).includes("404")) {
+      if (String(err.message).includes("找不到") || String(err.message).includes("Not Found") || String(err.message).includes("404")) {
         return null;
       }
       throw err;
     }
   }
 
-  async function ghPutFile(cfg, filePath, base64Content, commitMsg) {
+  async function ghPutFile(cfg, filePath, base64Content, commitMsg, retry = true) {
     const sha = await ghGetFileSha(cfg, filePath);
     const payload = {
       message: commitMsg,
@@ -101,11 +110,18 @@
       branch: cfg.branch || "main",
     };
     if (sha) payload.sha = sha;
-    return ghRequest(cfg, `/contents/${filePath}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
+    try {
+      return await ghRequest(cfg, `/contents/${filePath}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      if (retry && String(err.message).includes("409")) {
+        return ghPutFile(cfg, filePath, base64Content, commitMsg, false);
+      }
+      throw err;
+    }
   }
 
   // -------------------------------------------------------

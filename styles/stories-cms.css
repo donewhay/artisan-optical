@@ -725,6 +725,33 @@
   font-weight: 500;
 }
 
+.cms-publish-bar {
+  display: none;
+  padding: 9px 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.cms-publish-bar.is-info {
+  display: block;
+  background: #edf2f7;
+  color: #273a52;
+}
+
+.cms-publish-bar.is-ok {
+  display: block;
+  background: #dff4e7;
+  color: #165e33;
+}
+
+.cms-publish-bar.is-err {
+  display: block;
+  background: #fde8e6;
+  color: #a82315;
+}
+
 .cms-footer {
   padding: 12px 16px 18px;
   background: var(--bg-surface);
