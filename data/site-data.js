@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/30 10:51:16 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/30 10:55:14 */
 window.ARTISAN_DATA = {
   "theme": "noir-gold",
   "security": {
@@ -97,7 +97,7 @@ window.ARTISAN_DATA = {
       "id": "promo",
       "label": "限時優惠",
       "badge": "HOT",
-      "ring": "hot",
+      "ring": "rose",
       "expiresAt": "",
       "cover": "assets/images/hero-lifestyle.jpg",
       "slides": [
