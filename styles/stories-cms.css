@@ -570,23 +570,29 @@
 
 .cms-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   background: var(--bg-wood-soft);
   border-bottom: 1px solid var(--line-subtle);
-  overflow-x: auto;
 }
 
 .cms-tab {
   flex: 0 0 auto;
-  padding: 7px 12px;
+  padding: 6px 11px;
   border-radius: var(--radius-pill);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--line-subtle);
   transition: all 0.2s ease;
+}
+
+.cms-tab[data-cms-tab="cloud"] {
+  border-color: rgba(39, 58, 82, 0.38);
+  color: var(--accent-navy);
+  font-weight: 600;
 }
 
 .cms-tab.is-active {
