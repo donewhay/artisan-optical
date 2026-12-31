@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 11:59:34 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 13:19:04 */
 window.ARTISAN_DATA = {
   "theme": "noir-gold",
   "security": {
@@ -99,7 +99,7 @@ window.ARTISAN_DATA = {
       "badge": "HOT",
       "ring": "hot",
       "expiresAt": "",
-      "cover": "assets/images/hero-lifestyle.jpg",
+      "cover": "assets/images/uploads/img_20261231_131303_602.jpg",
       "slides": [
         {
           "image": "assets/images/hero-lifestyle.jpg",
@@ -111,7 +111,7 @@ window.ARTISAN_DATA = {
           "ctaPayload": "預約體驗配到好 NT$990 起方案"
         },
         {
-          "image": "assets/images/frames-table-strip.jpg",
+          "image": "assets/images/uploads/img_20261231_131335_417.jpg",
           "tag": "SPECIAL · 雙副更划算",
           "title": "多款潮流框型\n現場超值組合",
           "desc": "日常通勤框＋假日濾藍光／太陽墨鏡一次配齊，歡迎私訊或到店詢問當月限定買一送一活動款式！",
@@ -127,7 +127,7 @@ window.ARTISAN_DATA = {
       "badge": "NEW",
       "ring": "new",
       "expiresAt": "",
-      "cover": "assets/images/frame-rosegold-front.jpg",
+      "cover": "assets/images/uploads/img_20261231_131442_522.jpg",
       "slides": [
         {
           "image": "assets/images/frame-rosegold-front.jpg",
@@ -155,7 +155,7 @@ window.ARTISAN_DATA = {
       "badge": "1.74",
       "ring": "optic",
       "expiresAt": "",
-      "cover": "assets/images/lens-hoya-side.jpg",
+      "cover": "assets/images/uploads/img_20261231_131335_417.jpg",
       "slides": [
         {
           "image": "assets/images/lens-hoya-side.jpg",
@@ -183,7 +183,7 @@ window.ARTISAN_DATA = {
       "badge": "KR",
       "ring": "rose",
       "expiresAt": "",
-      "cover": "assets/images/space-wood-wall.jpg",
+      "cover": "assets/images/uploads/img_20261231_131406_528.jpg",
       "slides": [
         {
           "image": "assets/images/space-wood-wall.jpg",
@@ -200,9 +200,9 @@ window.ARTISAN_DATA = {
       "id": "store-notice",
       "label": "門市公告",
       "badge": "INFO",
-      "ring": "neutral",
+      "ring": "new",
       "expiresAt": "",
-      "cover": "assets/images/store-door-sign.jpg",
+      "cover": "assets/images/uploads/img_20261231_131517_405.jpg",
       "slides": [
         {
           "image": "assets/images/store-door-sign.jpg",
