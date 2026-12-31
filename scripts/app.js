@@ -78,10 +78,82 @@
   // -------------------------------------------------------
   // 1. Master Full-Site Renderer
   // -------------------------------------------------------
+  const DEFAULT_SHOWCASE = {
+    enabled: true,
+    mode: "marquee", // marquee(圖文跑馬卡片) | carousel(輪播海報橫幅) | ticker(極簡文字膠囊)
+    speed: "normal", // slow | normal | fast
+    items: [
+      {
+        id: "sc1",
+        image: "assets/images/frame-rosegold-front.jpg",
+        badge: "HOT",
+        title: "透明配到好 NT$990 起",
+        sub: "含日韓選框＋標準光學鏡片＋驗光",
+        action: "scroll",
+        payload: "#plans",
+      },
+      {
+        id: "sc2",
+        image: "assets/images/lens-hoya-side.jpg",
+        badge: "1.74",
+        title: "HOYA・SEIKO 超薄藏邊",
+        sub: "600–1200 度高度近視專屬輕薄方案",
+        action: "scroll",
+        payload: "#thinness",
+      },
+      {
+        id: "sc3",
+        image: "assets/images/frame-tortoise-front.jpg",
+        badge: "NEW",
+        title: "本週日韓輕量新框到貨",
+        sub: "百款無壓試戴・免費臉型比例建議",
+        action: "scroll",
+        payload: "#lookbook",
+      },
+      {
+        id: "sc4",
+        image: "assets/images/space-main.jpg",
+        badge: "FREE",
+        title: "終身免費洗框・換鼻墊",
+        sub: "路過龜山文青店隨時進來保養微調",
+        action: "booking",
+        payload: "預約免費超音波洗框與調校保養",
+      },
+    ],
+  };
+
+  let showcaseCarouselTimer = null;
+  let showcaseSlideIdx = 0;
+
+  function ensureExtendedDefaults() {
+    if (!siteData.brand) siteData.brand = {};
+    siteData.brand.heroOrb = Object.assign(
+      {
+        bgImg: "",
+        line1: "A7",
+        line2: "268",
+        ringText: "ARTISAN OPTICAL • CRAFTED VISION • ",
+      },
+      siteData.brand.heroOrb || {}
+    );
+    if (typeof siteData.brand.heroInsetImg !== "string") siteData.brand.heroInsetImg = "";
+    if (typeof siteData.brand.heroInsetCode !== "string") siteData.brand.heroInsetCode = "";
+    if (typeof siteData.brand.heroInsetLabel !== "string") siteData.brand.heroInsetLabel = "職人嚴選 ↗";
+
+    if (!siteData.showcaseStrip || !Array.isArray(siteData.showcaseStrip.items)) {
+      siteData.showcaseStrip = JSON.parse(JSON.stringify(DEFAULT_SHOWCASE));
+    }
+    if (!siteData.store) siteData.store = {};
+    if (typeof siteData.store.mapImg !== "string") siteData.store.mapImg = "";
+  }
+
   function renderAll() {
+    ensureExtendedDefaults();
     applyThemeAndSecurity();
     applySectionOrderAndVisibility();
     renderBrandAndStore();
+    renderHeroOrb();
+    renderShowcaseStrip();
     renderStoriesTray();
     renderThinnessLab();
     renderLookbook();
@@ -259,13 +331,28 @@
     document.getElementById("heroHeadline").innerHTML = formatHeadline(brand.heroHeadline);
     document.getElementById("heroLead").innerHTML = formatRichText(brand.heroLead);
 
-    if (lookbook && lookbook.length > 0) {
-      document.getElementById("heroInsetImg").src = lookbook[0].image;
-      document.getElementById("heroInsetCode").textContent = lookbook[0].code;
-    }
+    // 首頁左下浮卡（優先用獨立設定，未填則同步第 1 款鏡框）
+    const insetImg = brand.heroInsetImg || (lookbook && lookbook[0] ? lookbook[0].image : "assets/images/frame-rosegold-front.jpg");
+    const insetCode = brand.heroInsetCode || (lookbook && lookbook[0] ? lookbook[0].code : "48□19-145");
+    document.getElementById("heroInsetImg").src = insetImg;
+    document.getElementById("heroInsetCode").textContent = insetCode;
+    const insetLabelEl = document.getElementById("heroInsetLabel");
+    if (insetLabelEl) insetLabelEl.textContent = brand.heroInsetLabel || "職人嚴選 ↗";
 
-    // 門市資訊
+    // 門市資訊 + 自訂地圖圖片或向量地圖切換
     document.getElementById("storeDoorImg").src = store.doorImg || "assets/images/store-door-sign.jpg";
+    const customMapImg = document.getElementById("storeCustomMapImg");
+    const vectorMapSvg = document.getElementById("storeVectorMapSvg");
+    if (customMapImg && vectorMapSvg) {
+      if (store.mapImg && store.mapImg.trim()) {
+        customMapImg.src = store.mapImg.trim();
+        customMapImg.style.display = "block";
+        vectorMapSvg.style.display = "none";
+      } else {
+        customMapImg.style.display = "none";
+        vectorMapSvg.style.display = "block";
+      }
+    }
     document.getElementById("storeName").textContent = store.name;
     document.getElementById("storeMrtBadge").textContent = store.mrtBadge;
     document.getElementById("storeAddress").textContent = store.address;
@@ -305,6 +392,167 @@
 
     document.getElementById("storeSocialRow").innerHTML = socialChips.join("");
     document.getElementById("footerSocialLinks").innerHTML = footerLinks.join("");
+  }
+
+  // 圓形旋轉控牌 (圓形底圖 + 5字 + 5字 + 40字外環旋轉)
+  function renderHeroOrb() {
+    const orb = (siteData.brand && siteData.brand.heroOrb) || {};
+    const badgeEl = document.getElementById("heroOrbBadge");
+    const bgEl = document.getElementById("heroOrbBg");
+    const l1 = document.getElementById("orbLine1");
+    const l2 = document.getElementById("orbLine2");
+    const ringPath = document.getElementById("orbRingTextPath");
+    const ringTextEl = document.getElementById("orbRingTextEl");
+    if (!badgeEl) return;
+
+    const line1 = String(orb.line1 ?? "A7").slice(0, 5);
+    const line2 = String(orb.line2 ?? "268").slice(0, 5);
+    const ring = String(orb.ringText ?? "ARTISAN OPTICAL • CRAFTED VISION • ").slice(0, 40);
+
+    if (orb.bgImg && orb.bgImg.trim()) {
+      bgEl.src = orb.bgImg.trim();
+      badgeEl.classList.add("has-bg");
+    } else {
+      bgEl.src = "";
+      badgeEl.classList.remove("has-bg");
+    }
+
+    if (l1) l1.textContent = line1;
+    if (l2) l2.textContent = line2;
+    if (ringPath) ringPath.textContent = ring;
+    if (ringTextEl) {
+      // 依據字數自動微調字距，讓 1~40 字在圓周上始終勻稱
+      const len = Math.max(1, ring.length);
+      const hasCjk = /[\u4e00-\u9fff]/.test(ring);
+      const size = len > 32 ? 7.2 : len > 24 ? 7.8 : 8.4;
+      const tracking = hasCjk ? (len > 18 ? 1.0 : 2.2) : (len > 32 ? 1.1 : 2.0);
+      ringTextEl.setAttribute("font-size", String(size));
+      ringTextEl.setAttribute("letter-spacing", String(tracking));
+    }
+  }
+
+  // 黃金動態焦點櫥窗帶 (3 種動態模式，支援點擊跳轉)
+  function triggerShowcaseAction(item) {
+    if (!item) return;
+    if (item.action === "scroll" && item.payload) {
+      const target = document.querySelector(item.payload);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    } else if (item.action === "link" && item.payload) {
+      window.open(item.payload, "_blank", "noopener,noreferrer");
+    } else {
+      openBookingWithNote(item.payload || item.title);
+    }
+  }
+
+  function renderShowcaseStrip() {
+    clearInterval(showcaseCarouselTimer);
+    const container = document.getElementById("showcaseStrip");
+    if (!container) return;
+    const sc = siteData.showcaseStrip || DEFAULT_SHOWCASE;
+    const items = sc.items || [];
+
+    if (!sc.enabled || !items.length) {
+      container.classList.add("is-hidden");
+      container.innerHTML = "";
+      return;
+    }
+    container.classList.remove("is-hidden");
+
+    const speedSec = sc.speed === "slow" ? "36s" : sc.speed === "fast" ? "14s" : "24s";
+
+    if (sc.mode === "carousel") {
+      if (showcaseSlideIdx >= items.length) showcaseSlideIdx = 0;
+      container.innerHTML = `
+        <div class="sc-carousel">
+          <div class="sc-carousel__frame" id="scCarouselFrame">
+            ${items
+              .map(
+                (it, i) => `
+              <div class="sc-carousel__slide ${i === showcaseSlideIdx ? "is-active" : ""}" data-sc-slide="${i}">
+                <img src="${esc(it.image || "assets/images/hero-lifestyle.jpg")}" alt="${esc(it.title)}" />
+                <div class="sc-carousel__overlay">
+                  ${it.badge ? `<span class="sc-card__badge">${esc(it.badge)}</span>` : ""}
+                  <strong>${esc(it.title)}</strong>
+                  ${it.sub ? `<span>${esc(it.sub)}</span>` : ""}
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="sc-carousel__dots">
+            ${items.map((_, i) => `<button type="button" class="sc-dot ${i === showcaseSlideIdx ? "is-active" : ""}" data-sc-dot="${i}" aria-label="第 ${i + 1} 則"></button>`).join("")}
+          </div>
+        </div>
+      `;
+
+      const setSlide = (idx) => {
+        showcaseSlideIdx = (idx + items.length) % items.length;
+        container.querySelectorAll("[data-sc-slide]").forEach((s, i) => s.classList.toggle("is-active", i === showcaseSlideIdx));
+        container.querySelectorAll("[data-sc-dot]").forEach((d, i) => d.classList.toggle("is-active", i === showcaseSlideIdx));
+      };
+
+      container.querySelectorAll("[data-sc-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => setSlide(Number(dot.dataset.scDot)));
+      });
+      container.querySelector("#scCarouselFrame").addEventListener("click", () => {
+        triggerShowcaseAction(items[showcaseSlideIdx]);
+      });
+
+      if (items.length > 1) {
+        const intervalMs = sc.speed === "slow" ? 6000 : sc.speed === "fast" ? 2800 : 4200;
+        showcaseCarouselTimer = setInterval(() => setSlide(showcaseSlideIdx + 1), intervalMs);
+      }
+      return;
+    }
+
+    if (sc.mode === "ticker") {
+      const doubled = items.concat(items);
+      container.innerHTML = `
+        <div class="sc-marquee-viewport">
+          <div class="sc-marquee-track" style="--sc-speed:${speedSec};">
+            ${doubled
+              .map(
+                (it, idx) => `
+              <button type="button" class="sc-ticker-pill" data-sc-idx="${idx % items.length}">
+                ${it.badge ? `<i>${esc(it.badge)}</i>` : ""}
+                <strong>${esc(it.title)}</strong>
+                ${it.sub ? `<span style="opacity:0.7;">· ${esc(it.sub)}</span>` : ""}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    } else {
+      // 預設模式 A: 絲滑圖文卡片無限跑馬帶
+      const doubled = items.concat(items);
+      container.innerHTML = `
+        <div class="sc-marquee-viewport">
+          <div class="sc-marquee-track" style="--sc-speed:${speedSec};">
+            ${doubled
+              .map(
+                (it, idx) => `
+              <button type="button" class="sc-card" data-sc-idx="${idx % items.length}">
+                ${it.image ? `<span class="sc-card__thumb"><img src="${esc(it.image)}" alt="${esc(it.title)}" /></span>` : ""}
+                <span class="sc-card__info">
+                  ${it.badge ? `<span class="sc-card__badge">${esc(it.badge)}</span>` : ""}
+                  <strong class="sc-card__title">${esc(it.title)}</strong>
+                  ${it.sub ? `<span class="sc-card__sub">${esc(it.sub)}</span>` : ""}
+                </span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    container.querySelectorAll("[data-sc-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => triggerShowcaseAction(items[Number(btn.dataset.scIdx)]));
+    });
   }
 
   function getActiveStories() {

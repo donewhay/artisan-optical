@@ -400,6 +400,7 @@
   function renderCmsTab() {
     const data = window.ArtisanApp.getData();
     if (activeTab === "stories") renderStoriesEditor(data);
+    else if (activeTab === "showcase") renderShowcaseEditor(data);
     else if (activeTab === "design") renderDesignEditor(data);
     else if (activeTab === "general") renderGeneralEditor(data);
     else if (activeTab === "lookbook") renderLookbookEditor(data);
@@ -408,6 +409,112 @@
     else if (activeTab === "contacts") renderContactsAndReviewsEditor(data);
     else if (activeTab === "cloud") renderCloudSyncEditor();
     else if (activeTab === "security") renderSecurityAndHistoryEditor(data);
+  }
+
+  // ===== TAB 1.5: 🎞️ 黃金動態焦點櫥窗帶 (取代刻度條，可隨時換圖檔與文字) =====
+  function renderShowcaseEditor(data) {
+    const sc = data.showcaseStrip;
+    const items = sc.items || [];
+    cmsBody.innerHTML = `
+      <div class="cms-card">
+        <div class="cms-card__head"><strong>🎞️ 首頁按鈕下方・動態焦點櫥窗設定</strong></div>
+        <label class="cms-toggle-row">
+          <span>顯示動態焦點櫥窗帶</span>
+          <input type="checkbox" id="scEnabled" ${sc.enabled ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--accent-seal);" />
+        </label>
+        <div class="cms-field">
+          <label>動態展現方式（3 種風格即時切換）</label>
+          <div class="seg-pills">
+            <button type="button" class="seg-pill ${sc.mode === "marquee" ? "is-active" : ""}" data-sc-mode="marquee">圖文跑馬卡片</button>
+            <button type="button" class="seg-pill ${sc.mode === "carousel" ? "is-active" : ""}" data-sc-mode="carousel">寬幅海報輪播</button>
+            <button type="button" class="seg-pill ${sc.mode === "ticker" ? "is-active" : ""}" data-sc-mode="ticker">極簡文字膠囊</button>
+          </div>
+        </div>
+        <div class="cms-field" style="margin-bottom:0;">
+          <label>動態輪播／滑動速度</label>
+          <div class="seg-pills">
+            <button type="button" class="seg-pill ${sc.speed === "slow" ? "is-active" : ""}" data-sc-speed="slow">優雅慢速</button>
+            <button type="button" class="seg-pill ${sc.speed === "normal" ? "is-active" : ""}" data-sc-speed="normal">標準順暢</button>
+            <button type="button" class="seg-pill ${sc.speed === "fast" ? "is-active" : ""}" data-sc-speed="fast">活力快速</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:12px;color:var(--ink-secondary);">共 ${items.length} 則動態櫥窗項目（支援換圖檔＋點擊跳轉）</span>
+        <button type="button" class="cms-mini-btn" id="addScItemBtn">＋ 新增櫥窗項目</button>
+      </div>
+
+      ${items
+        .map(
+          (it, i) => `
+        <div class="cms-card">
+          <div class="cms-card__head">
+            <strong>#${i + 1} ${escAttr(it.title)}</strong>
+            <div class="cms-action-group">
+              <button type="button" class="cms-icon-btn" data-mv-sc="${i}:-1">↑</button>
+              <button type="button" class="cms-icon-btn" data-mv-sc="${i}:1">↓</button>
+              <button type="button" class="cms-icon-btn" data-cp-sc="${i}">⧉</button>
+              <button type="button" class="cms-icon-btn cms-mini-btn--danger" data-del-sc="${i}">✕</button>
+            </div>
+          </div>
+          <div class="cms-field">
+            <label>展示圖片／活動海報（留空則僅顯示文字）</label>
+            ${imgPickerHtml(it.image || "", `data-sc-it="${i}" data-k="image"`)}
+          </div>
+          <div class="cms-grid-2">
+            <div class="cms-field"><label>小徽章（如 HOT / NEW）</label><input class="cms-input" data-sc-it="${i}" data-k="badge" value="${escAttr(it.badge)}" /></div>
+            <div class="cms-field">
+              <label>點擊後動作</label>
+              <select class="cms-select" data-sc-it="${i}" data-k="action">
+                <option value="scroll" ${it.action === "scroll" ? "selected" : ""}>滑動至站內區塊</option>
+                <option value="booking" ${it.action === "booking" ? "selected" : ""}>直接打開預約表單</option>
+                <option value="link" ${it.action === "link" ? "selected" : ""}>開啟外部連結</option>
+              </select>
+            </div>
+          </div>
+          <div class="cms-field"><label>主標題</label><input class="cms-input" data-sc-it="${i}" data-k="title" value="${escAttr(it.title)}" /></div>
+          <div class="cms-field"><label>副標題說明</label><input class="cms-input" data-sc-it="${i}" data-k="sub" value="${escAttr(it.sub)}" /></div>
+          <div class="cms-field"><label>目標位址（區塊填 #plans / #lookbook / #visit，或輸入預約備註／網址）</label><input class="cms-input" data-sc-it="${i}" data-k="payload" value="${escAttr(it.payload)}" /></div>
+        </div>
+      `
+        )
+        .join("")}
+    `;
+
+    cmsBody.querySelector("#scEnabled").addEventListener("change", (e) => { sc.enabled = e.target.checked; syncAndRender(false); });
+    cmsBody.querySelectorAll("[data-sc-mode]").forEach((btn) =>
+      btn.addEventListener("click", () => { sc.mode = btn.dataset.scMode; syncAndRender(true); })
+    );
+    cmsBody.querySelectorAll("[data-sc-speed]").forEach((btn) =>
+      btn.addEventListener("click", () => { sc.speed = btn.dataset.scSpeed; syncAndRender(true); })
+    );
+    cmsBody.querySelector("#addScItemBtn").addEventListener("click", () => {
+      sc.items.unshift({
+        id: "sc_" + Date.now(),
+        image: "assets/images/hero-lifestyle.jpg",
+        badge: "EVENT",
+        title: "門市最新限定活動",
+        sub: "點擊看詳情或立即預約試戴",
+        action: "booking",
+        payload: "詢問動態櫥窗最新活動",
+      });
+      syncAndRender(true);
+    });
+    cmsBody.querySelectorAll("[data-mv-sc]").forEach((b) => b.addEventListener("click", () => { const [i, d] = b.dataset.mvSc.split(":").map(Number); if (moveItem(sc.items, i, d)) syncAndRender(true); }));
+    cmsBody.querySelectorAll("[data-cp-sc]").forEach((b) => b.addEventListener("click", () => { cloneItem(sc.items, Number(b.dataset.cpSc)); syncAndRender(true); }));
+    cmsBody.querySelectorAll("[data-del-sc]").forEach((b) => b.addEventListener("click", () => { sc.items.splice(Number(b.dataset.delSc), 1); syncAndRender(true); }));
+    cmsBody.querySelectorAll("[data-sc-it]").forEach((inp) => {
+      const ev = inp.tagName === "SELECT" ? "change" : "input";
+      inp.addEventListener(ev, () => {
+        sc.items[Number(inp.dataset.scIt)][inp.dataset.k] = inp.value;
+        syncAndRender(false);
+      });
+    });
+    bindImageStudioTriggers((attr) => {
+      const m = attr.match(/data-sc-it="(\d+)"/);
+      return m ? (url) => { sc.items[Number(m[1])].image = url; syncAndRender(true); } : null;
+    });
   }
 
   // ===== TAB 1: 限動 Stories (含排程到期日、上下排序、複製) =====
@@ -798,6 +905,38 @@
           <label>首頁主視覺大圖</label>
           ${imgPickerHtml(data.brand.heroMainImg, 'data-brand-img="heroMainImg"')}
         </div>
+        <div class="cms-field">
+          <label>首頁左下浮卡圖（留空則自動同步鏡框畫冊第 1 張）</label>
+          ${imgPickerHtml(data.brand.heroInsetImg || "", 'data-brand-img="heroInsetImg"')}
+        </div>
+        <div class="cms-grid-2">
+          <div class="cms-field"><label>浮卡左側銘文（留空同步第 1 框）</label><input class="cms-input" data-br="heroInsetCode" placeholder="例如：48□19-145" value="${escAttr(data.brand.heroInsetCode || "")}" /></div>
+          <div class="cms-field"><label>浮卡右側紅字</label><input class="cms-input" data-br="heroInsetLabel" value="${escAttr(data.brand.heroInsetLabel || "職人嚴選 ↗")}" /></div>
+        </div>
+        <div style="background:var(--bg-paper);border:1px solid var(--line-strong);border-radius:14px;padding:12px;margin:12px 0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:12.5px;">⭕ 主視覺右下・圓形旋轉控牌設定</strong>
+            ${data.brand.heroOrb && data.brand.heroOrb.bgImg ? `<button type="button" class="cms-mini-btn" id="clearOrbBgBtn">清除底圖改回純色</button>` : ""}
+          </div>
+          <div class="cms-field">
+            <label>圓形底圖（留空為質感紙底，上傳後文字自動反白提亮）</label>
+            ${imgPickerHtml((data.brand.heroOrb && data.brand.heroOrb.bgImg) || "", 'data-brand-img="orbBgImg"')}
+          </div>
+          <div class="cms-grid-2">
+            <div class="cms-field">
+              <label>中央第一行（限 5 字：<span id="orbL1Cnt">${((data.brand.heroOrb && data.brand.heroOrb.line1) || "").length}</span>/5）</label>
+              <input class="cms-input" maxlength="5" data-orb="line1" value="${escAttr((data.brand.heroOrb && data.brand.heroOrb.line1) ?? "A7")}" placeholder="最多5字" />
+            </div>
+            <div class="cms-field">
+              <label>中央第二行（限 5 字：<span id="orbL2Cnt">${((data.brand.heroOrb && data.brand.heroOrb.line2) || "").length}</span>/5）</label>
+              <input class="cms-input" maxlength="5" data-orb="line2" value="${escAttr((data.brand.heroOrb && data.brand.heroOrb.line2) ?? "268")}" placeholder="最多5字" />
+            </div>
+          </div>
+          <div class="cms-field" style="margin-bottom:0;">
+            <label>外圈旋轉文字（限 40 字：<span id="orbRingCnt">${((data.brand.heroOrb && data.brand.heroOrb.ringText) || "").length}</span>/40）</label>
+            <input class="cms-input" maxlength="40" data-orb="ringText" value="${escAttr((data.brand.heroOrb && data.brand.heroOrb.ringText) ?? "ARTISAN OPTICAL • CRAFTED VISION • ")}" placeholder="最多40字（中英文皆可旋轉）" />
+          </div>
+        </div>
         <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px;">
           <div>
             <label style="display:block;font-size:11px;font-weight:600;color:var(--ink-secondary);margin-bottom:5px;">九宮格焦點</label>
@@ -895,13 +1034,40 @@
     );
     cmsBody.querySelectorAll("[data-style-bool]").forEach((cb) => cb.addEventListener("change", () => { st[cb.dataset.styleBool] = cb.checked; syncAndRender(false); }));
     cmsBody.querySelector("#previewSplashBtn").addEventListener("click", () => window.ArtisanApp.playSplashIntro(true));
+    cmsBody.querySelectorAll("[data-brand-img]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        const k = inp.dataset.brandImg;
+        if (k === "orbBgImg") { data.brand.heroOrb.bgImg = inp.value; }
+        else { data.brand[k] = inp.value; }
+        syncAndRender(false);
+      })
+    );
     cmsBody.querySelectorAll("[data-br]").forEach((inp) => inp.addEventListener("input", () => { data.brand[inp.dataset.br] = inp.value; syncAndRender(false); }));
+    cmsBody.querySelectorAll("[data-orb]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        data.brand.heroOrb = data.brand.heroOrb || {};
+        data.brand.heroOrb[inp.dataset.orb] = inp.value;
+        const cntMap = { line1: "#orbL1Cnt", line2: "#orbL2Cnt", ringText: "#orbRingCnt" };
+        const cntEl = cmsBody.querySelector(cntMap[inp.dataset.orb]);
+        if (cntEl) cntEl.textContent = String(inp.value.length);
+        syncAndRender(false);
+      })
+    );
+    const clearOrbBgBtn = cmsBody.querySelector("#clearOrbBgBtn");
+    if (clearOrbBgBtn) {
+      clearOrbBgBtn.addEventListener("click", () => {
+        data.brand.heroOrb.bgImg = "";
+        syncAndRender(true);
+      });
+    }
     cmsBody.querySelectorAll("[data-sec-toggle]").forEach((cb) => cb.addEventListener("change", () => { data.sections[Number(cb.dataset.secToggle)].enabled = cb.checked; syncAndRender(false); }));
     cmsBody.querySelectorAll("[data-mv-sec]").forEach((btn) =>
       btn.addEventListener("click", () => { const [i, d] = btn.dataset.mvSec.split(":").map(Number); if (moveItem(data.sections, i, d)) syncAndRender(true); })
     );
     bindImageStudioTriggers((attr) => {
       if (attr.includes("heroMainImg")) return (url) => { data.brand.heroMainImg = url; syncAndRender(true); };
+      if (attr.includes("heroInsetImg")) return (url) => { data.brand.heroInsetImg = url; syncAndRender(true); };
+      if (attr.includes("orbBgImg")) return (url) => { data.brand.heroOrb.bgImg = url; syncAndRender(true); };
       return null;
     });
   }
@@ -931,8 +1097,15 @@
       </div>
 
       <div class="cms-card">
-        <div class="cms-card__head"><strong>門市基本資訊與門面照片</strong></div>
+        <div class="cms-card__head"><strong>門市基本資訊、門面照片與地圖圖檔</strong></div>
         <div class="cms-field"><label>門市門面照</label>${imgPickerHtml(store.doorImg, 'data-store-img="doorImg"')}</div>
+        <div class="cms-field">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label style="margin:0;">自訂位置地圖圖片（留空則顯示內建建築風向量地圖）</label>
+            ${store.mapImg ? `<button type="button" class="cms-mini-btn" id="clearStoreMapBtn">恢復向量地圖</button>` : ""}
+          </div>
+          ${imgPickerHtml(store.mapImg || "", 'data-store-img="mapImg"')}
+        </div>
         <div class="cms-grid-2">
           <div class="cms-field"><label>門市名稱</label><input class="cms-input" data-store="name" value="${escAttr(store.name)}" /></div>
           <div class="cms-field"><label>交通徽章</label><input class="cms-input" data-store="mrtBadge" value="${escAttr(store.mrtBadge)}" /></div>
@@ -981,6 +1154,12 @@
     cmsBody.querySelector("#cmsAnnText").addEventListener("input", (e) => { brand.announcementText = e.target.value; syncAndRender(false); });
     cmsBody.querySelector("#cmsAnnEnd").addEventListener("change", (e) => { brand.announcementEndDate = e.target.value; syncAndRender(false); });
     cmsBody.querySelectorAll("[data-br]").forEach((inp) => inp.addEventListener("input", () => { brand[inp.dataset.br] = inp.value; syncAndRender(false); }));
+    cmsBody.querySelectorAll("[data-store-img]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        store[inp.dataset.storeImg] = inp.value;
+        syncAndRender(false);
+      })
+    );
     cmsBody.querySelectorAll("[data-store]").forEach((inp) => inp.addEventListener("input", () => { store[inp.dataset.store] = inp.value; syncAndRender(false); }));
     cmsBody.querySelector("#cmsClosedDay").addEventListener("change", (e) => { store.closedWeekday = Number(e.target.value); syncAndRender(false); });
     cmsBody.querySelector("#cmsPayments").addEventListener("input", (e) => { store.payments = e.target.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean); syncAndRender(false); });
@@ -1002,8 +1181,13 @@
         syncAndRender(true);
       })
     );
+    const clearMapBtn = cmsBody.querySelector("#clearStoreMapBtn");
+    if (clearMapBtn) {
+      clearMapBtn.addEventListener("click", () => { store.mapImg = ""; syncAndRender(true); });
+    }
     bindImageStudioTriggers((attr) => {
       if (attr.includes("doorImg")) return (url) => { store.doorImg = url; syncAndRender(true); };
+      if (attr.includes("mapImg")) return (url) => { store.mapImg = url; syncAndRender(true); };
       return null;
     });
   }

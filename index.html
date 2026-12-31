@@ -25,11 +25,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles/tokens.css?v=4.1" />
-  <link rel="stylesheet" href="styles/layout.css?v=4.1" />
-  <link rel="stylesheet" href="styles/sections.css?v=4.2" />
-  <link rel="stylesheet" href="styles/stories-cms.css?v=4.2" />
-  <link rel="stylesheet" href="styles/visual-fx.css?v=4.1" />
+  <link rel="stylesheet" href="styles/tokens.css?v=4.3" />
+  <link rel="stylesheet" href="styles/layout.css?v=4.3" />
+  <link rel="stylesheet" href="styles/sections.css?v=4.3" />
+  <link rel="stylesheet" href="styles/stories-cms.css?v=4.3" />
+  <link rel="stylesheet" href="styles/visual-fx.css?v=4.3" />
 </head>
 <body>
   <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫) -->
@@ -147,20 +147,21 @@
               </div>
               <div class="hero__inset-caption">
                 <span id="heroInsetCode">48□19-145</span>
-                <strong>職人嚴選 ↗</strong>
+                <strong id="heroInsetLabel">職人嚴選 ↗</strong>
               </div>
             </div>
 
-            <div class="hero__orb-badge" aria-hidden="true">
+            <div class="hero__orb-badge" id="heroOrbBadge" aria-hidden="true">
+              <img class="hero__orb-bg" id="heroOrbBg" src="" alt="" />
               <svg viewBox="0 0 100 100">
                 <defs>
                   <path id="orbCircle" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
                 </defs>
-                <text font-family="Space Mono, monospace" font-size="8.6" fill="#5e5850" letter-spacing="2.2">
-                  <textPath href="#orbCircle">ARTISAN OPTICAL • CRAFTED VISION •</textPath>
+                <text id="orbRingTextEl" font-family="Space Mono, Noto Sans TC, monospace" font-size="8.2" fill="#5e5850" letter-spacing="2">
+                  <textPath id="orbRingTextPath" href="#orbCircle">ARTISAN OPTICAL • CRAFTED VISION •</textPath>
                 </text>
               </svg>
-              <span class="hero__orb-center">A7<br />268</span>
+              <span class="hero__orb-center"><span id="orbLine1">A7</span><br /><span id="orbLine2">268</span></span>
             </div>
           </div>
         </div>
@@ -178,21 +179,8 @@
         </div>
       </section>
 
-      <!-- 3. Scroll-Driven Optical Ruler / Marquee -->
-      <div class="optical-ruler" aria-hidden="true">
-        <div class="optical-ruler__track" id="opticalRulerTrack">
-          <div class="ruler-segment"><span class="ruler-segment__label">01 // HOYA · SEIKO · KODAK</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">02 // ULTRA-THIN 1.67 · 1.74 AS</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">03 // JP &amp; KR SELECT FRAMES</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">04 // LIFETIME FREE CARE</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">05 // WENQING RD. NO.268</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">01 // HOYA · SEIKO · KODAK</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">02 // ULTRA-THIN 1.67 · 1.74 AS</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">03 // JP &amp; KR SELECT FRAMES</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">04 // LIFETIME FREE CARE</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-          <div class="ruler-segment"><span class="ruler-segment__label">05 // WENQING RD. NO.268</span><div class="ruler-segment__ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-      </div>
+      <!-- 3. 黃金動態焦點櫥窗帶 (支援圖檔+文字、3 種動態模式，取代原抽象刻度) -->
+      <section class="showcase-strip" id="showcaseStrip" aria-label="職人動態精選櫥窗"></section>
 
       <!-- ===== 可自由開關與上下重排的動態章節容器 ===== -->
       <div id="dynamicSectionsContainer">
@@ -404,7 +392,8 @@
               </dl>
 
               <div class="vector-map-box" aria-label="職人眼鏡龜山文青店周邊簡圖">
-                <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img">
+                <img class="custom-map-img" id="storeCustomMapImg" src="" alt="門市位置地圖" style="display:none;" />
+                <svg id="storeVectorMapSvg" viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img">
                   <rect width="360" height="175" fill="#f3efe6" />
                   <g stroke="rgba(26,25,23,0.06)" stroke-width="1">
                     <line x1="0" y1="44" x2="360" y2="44" /><line x1="0" y1="88" x2="360" y2="88" /><line x1="0" y1="132" x2="360" y2="132" />
@@ -596,6 +585,7 @@
 
       <div class="cms-tabs" id="cmsTabs" role="tablist">
         <button type="button" class="cms-tab is-active" data-cms-tab="stories">限動 Stories</button>
+        <button type="button" class="cms-tab" data-cms-tab="showcase">🎞️ 動態櫥窗</button>
         <button type="button" class="cms-tab" data-cms-tab="design">外觀與特效</button>
         <button type="button" class="cms-tab" data-cms-tab="general">公告與門市</button>
         <button type="button" class="cms-tab" data-cms-tab="lookbook">鏡框畫冊</button>
@@ -653,9 +643,9 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/site-data.js?v=4.2"></script>
-  <script src="scripts/cloud-adapter.js?v=4.2"></script>
-  <script src="scripts/app.js?v=4.2"></script>
-  <script src="scripts/cms.js?v=4.2"></script>
+  <script src="data/site-data.js?v=4.3"></script>
+  <script src="scripts/cloud-adapter.js?v=4.3"></script>
+  <script src="scripts/app.js?v=4.3"></script>
+  <script src="scripts/cms.js?v=4.3"></script>
 </body>
 </html>
