@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:28:30 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:57:37 */
 window.ARTISAN_DATA = {
   "theme": "seoul-slate",
   "security": {
@@ -50,13 +50,22 @@ window.ARTISAN_DATA = {
     "heroArchTag": "JK MINIMAL · SELECT",
     "heroMainImg": "assets/images/uploads/img_20261231_140827_515.jpg",
     "heroHeadline": "Lightness, *precision*,\nand quiet craft.",
-    "heroLead": "以溫潤原木空間承載日韓年輕鏡框美學，結合高度近視超薄薄化技術與國家級精準驗光，讓日常配鏡成為輕盈無負擔的精品儀式。",
+    "heroLead": "以極簡個性承載日韓風格年輕鏡框美學，結合高度近視超薄薄化技術與國家級精準驗光，讓日常配鏡成為輕盈無負擔的精品儀式。",
     "announcementEnabled": true,
     "announcementText": "✨ 門市人氣限定：透明配到好 NT$990 起｜打卡贈職人極細纖維眼鏡布",
     "announcementEndDate": "",
     "fbUrl": "https://www.facebook.com/artisan.optical.tw/?locale=zh_TW",
     "lineUrl": "",
-    "igUrl": ""
+    "igUrl": "",
+    "heroOrb": {
+      "bgImg": "",
+      "line1": "樑上",
+      "line2": "美學",
+      "ringText": "ARTISAN OPTICAL • CRAFTED VISION • "
+    },
+    "heroInsetImg": "assets/images/uploads/img_20261231_145010_807.jpg",
+    "heroInsetCode": "52口16  - 150",
+    "heroInsetLabel": "職人嚴選 ↗"
   },
   "store": {
     "name": "職人眼鏡・龜山文青店",
@@ -75,7 +84,8 @@ window.ARTISAN_DATA = {
       "街口支付",
       "現金 / 刷卡"
     ],
-    "doorImg": "assets/images/store-door-sign.jpg"
+    "doorImg": "assets/images/store-door-sign.jpg",
+    "mapImg": ""
   },
   "booking": {
     "services": [
@@ -547,13 +557,13 @@ window.ARTISAN_DATA = {
     "lookbookLayout": "masonry",
     "radiusMode": "soft",
     "spacingMode": "normal",
-    "cardStyle": "soft",
+    "cardStyle": "wireframe",
     "customAccent": "",
     "customPaper": "",
     "textureMode": "grid",
-    "frameMask": "arch",
-    "heroFocusX": 50,
-    "heroFocusY": 22,
+    "frameMask": "rounded",
+    "heroFocusX": 44,
+    "heroFocusY": 15,
     "fontStyle": "serif",
     "fontScale": 1,
     "headingTracking": "normal",
@@ -568,5 +578,48 @@ window.ARTISAN_DATA = {
     "fxBokeh": false,
     "fxMarquee": false,
     "fxReadBar": true
+  },
+  "showcaseStrip": {
+    "enabled": true,
+    "mode": "marquee",
+    "speed": "normal",
+    "items": [
+      {
+        "id": "sc1",
+        "image": "assets/images/frame-rosegold-front.jpg",
+        "badge": "HOT",
+        "title": "透明配到好 NT$990 起",
+        "sub": "含日韓選框＋標準光學鏡片＋驗光",
+        "action": "scroll",
+        "payload": "#plans"
+      },
+      {
+        "id": "sc2",
+        "image": "assets/images/lens-hoya-side.jpg",
+        "badge": "1.74",
+        "title": "HOYA・SEIKO 超薄藏邊",
+        "sub": "600–1200 度高度近視專屬輕薄方案",
+        "action": "scroll",
+        "payload": "#thinness"
+      },
+      {
+        "id": "sc3",
+        "image": "assets/images/frame-tortoise-front.jpg",
+        "badge": "NEW",
+        "title": "本週日韓輕量新框到貨",
+        "sub": "百款無壓試戴・免費臉型比例建議",
+        "action": "scroll",
+        "payload": "#lookbook"
+      },
+      {
+        "id": "sc4",
+        "image": "assets/images/space-main.jpg",
+        "badge": "FREE",
+        "title": "終身免費洗框・換鼻墊",
+        "sub": "路過龜山文青店隨時進來保養微調",
+        "action": "booking",
+        "payload": "預約免費超音波洗框與調校保養"
+      }
+    ]
   }
 };
