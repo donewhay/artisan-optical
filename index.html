@@ -25,19 +25,19 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles/tokens.css?v=4.4" />
-  <link rel="stylesheet" href="styles/layout.css?v=4.4" />
-  <link rel="stylesheet" href="styles/sections.css?v=4.4" />
-  <link rel="stylesheet" href="styles/stories-cms.css?v=4.4" />
-  <link rel="stylesheet" href="styles/visual-fx.css?v=4.4" />
+  <link rel="stylesheet" href="styles/tokens.css?v=4.5" />
+  <link rel="stylesheet" href="styles/layout.css?v=4.5" />
+  <link rel="stylesheet" href="styles/sections.css?v=4.5" />
+  <link rel="stylesheet" href="styles/stories-cms.css?v=4.5" />
+  <link rel="stylesheet" href="styles/visual-fx.css?v=4.5" />
 </head>
 <body>
-  <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫) -->
+  <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫：採用原版官方 Logo 與字標) -->
   <div class="splash-intro" id="splashIntro" aria-hidden="true">
     <div class="splash-intro__reticle">
-      <span class="brand-mark__seal" style="width:28px;height:28px;"></span>
+      <img class="splash-intro__logo" src="assets/images/brand-logo-circle.png" alt="職人眼鏡" />
     </div>
-    <div class="splash-intro__zh" id="splashZh">職人眼鏡</div>
+    <img class="splash-intro__wordmark" src="assets/images/brand-wordmark.png" alt="Artisan Optical 職人眼鏡店" />
     <div class="splash-intro__meta">OPTICAL FOCUS · 1.74 AS</div>
   </div>
   <div class="exhibition-stage">
@@ -45,7 +45,7 @@
     <aside class="desktop-rail desktop-rail--left" aria-label="桌面預覽導覽">
       <div>
         <div class="rail-kicker">MOBILE OFFICIAL + PRO CMS</div>
-        <h2 class="rail-title">職人眼鏡<br />Artisan Optical</h2>
+        <img class="rail-wordmark" src="assets/images/brand-wordmark.png" alt="Artisan Optical 職人眼鏡店" />
         <p class="rail-desc">
           日韓精品簡約手機官網。<br />
           點擊下方按鈕進入「左編輯・右即時預覽」雙欄工作台，體驗全站無死角修改、日韓濾鏡修圖與版本時光機。
@@ -107,7 +107,7 @@
         </div>
 
         <button type="button" class="menu-trigger menu-trigger--logo" id="openMenuBtn" aria-label="開啟選單與管理" aria-expanded="false">
-          <img id="topRightLogoImg" src="assets/images/brand-logo.jpg" alt="職人眼鏡 Logo" />
+          <img id="topRightLogoImg" src="assets/images/brand-logo-circle.png" alt="職人眼鏡 Logo" />
         </button>
       </header>
 
@@ -248,6 +248,11 @@
               <h2 class="sec-head__zh">職人嚴選・日韓鏡框畫冊</h2>
             </div>
           </div>
+          <!-- 官方原版「職人嚴選」認證標章 -->
+          <div class="artisan-select-ribbon">
+            <img src="assets/images/brand-artisan-select.png" alt="職人嚴選 Artisan Optical" loading="lazy" />
+            <span>OFFICIAL<br />SELECTION</span>
+          </div>
           <div class="lookbook-hint"><span>點擊卡片查看臉型適配與尺寸銘文</span><span>SWIPE →</span></div>
           <div class="filmstrip no-scrollbar" id="lookbookTrack"></div>
         </section>
@@ -296,7 +301,7 @@
                 </figure>
                 <div class="atelier-photo--stack">
                   <div class="atelier-photo--note">
-                    <span>PHILOSOPHY</span>
+                    <img class="atelier-note-seal" src="assets/images/brand-artisan-select.png" alt="職人嚴選" loading="lazy" />
                     <p id="atelierPhilosophy"></p>
                   </div>
                   <figure class="atelier-photo--mini">
@@ -433,7 +438,7 @@
 
       <!-- Editorial Footer -->
       <footer class="site-footer">
-        <div class="footer-giant">Artisan<br />Optical.</div>
+        <img class="footer-wordmark" src="assets/images/brand-wordmark.png" alt="Artisan Optical 職人眼鏡店" loading="lazy" />
         <p class="footer-sub">
           職人眼鏡・日韓選物美學與精密視光的交會點。<br />
           歡迎追蹤官方社群，掌握最新鏡框到貨與檔期限定配鏡優惠。
@@ -658,9 +663,9 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/site-data.js?v=4.4"></script>
-  <script src="scripts/cloud-adapter.js?v=4.4"></script>
-  <script src="scripts/app.js?v=4.4"></script>
-  <script src="scripts/cms.js?v=4.4"></script>
+  <script src="data/site-data.js?v=4.5"></script>
+  <script src="scripts/cloud-adapter.js?v=4.5"></script>
+  <script src="scripts/app.js?v=4.5"></script>
+  <script src="scripts/cms.js?v=4.5"></script>
 </body>
 </html>

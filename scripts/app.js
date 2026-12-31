@@ -135,7 +135,9 @@
 
   function ensureExtendedDefaults() {
     if (!siteData.brand) siteData.brand = {};
-    if (!siteData.brand.topRightLogoImg) siteData.brand.topRightLogoImg = "assets/images/brand-logo.jpg";
+    if (!siteData.brand.topRightLogoImg || siteData.brand.topRightLogoImg === "assets/images/brand-logo.jpg") {
+      siteData.brand.topRightLogoImg = "assets/images/brand-logo-circle.png";
+    }
     siteData.brand.heroOrb = Object.assign(
       {
         bgImg: "",
@@ -415,7 +417,7 @@
     document.getElementById("brandZh").textContent = brand.zhName;
     document.getElementById("brandEn").textContent = brand.enName;
     const topLogoImg = document.getElementById("topRightLogoImg");
-    if (topLogoImg) topLogoImg.src = brand.topRightLogoImg || "assets/images/brand-logo.jpg";
+    if (topLogoImg) topLogoImg.src = brand.topRightLogoImg || "assets/images/brand-logo-circle.png";
     document.getElementById("heroZhTitle").textContent = brand.zhName;
     const splashZh = document.getElementById("splashZh");
     if (splashZh) splashZh.textContent = brand.zhName;

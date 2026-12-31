@@ -756,9 +756,9 @@
           多門市切換膠囊與可換背景圖之授權鏡片品牌卡
    ========================================================= */
 .menu-trigger--logo {
-  width: 38px;
-  height: 38px;
-  padding: 2px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
   overflow: hidden;
   border: 1.5px solid var(--line-strong);
   background: #ffffff;
@@ -768,8 +768,91 @@
 .menu-trigger--logo img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* 原版透明底「職人嚴選」官方認證徽章條（用於畫冊與哲學卡） */
+.artisan-select-ribbon {
+  margin: 0 var(--gutter) 14px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3c3834 0%, #272522 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.artisan-select-ribbon img {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.artisan-select-ribbon span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(253, 252, 250, 0.68);
+  text-align: right;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.atelier-note-seal {
+  width: 100%;
+  max-width: 148px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 6px;
+  opacity: 0.92;
+}
+
+/* 頁尾與側欄原版「Artisan Optical 職人眼鏡店」橫排字標 */
+.footer-wordmark {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.rail-wordmark {
+  display: block;
+  width: 196px;
+  height: auto;
+  object-fit: contain;
+  margin: 4px 0 8px;
+}
+
+[data-theme="midnight-noir"] .footer-wordmark,
+[data-theme="midnight-noir"] .rail-wordmark {
+  filter: invert(1) brightness(1.08);
+}
+
+/* 光學對焦開場動畫中央原版透明 Logo */
+.splash-intro__logo {
+  width: 78px;
+  height: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.splash-intro__wordmark {
+  width: min(74vw, 270px);
+  height: auto;
+  object-fit: contain;
+  animation: opticalUnblur 0.95s var(--ease-out-expo) forwards;
+}
+
+[data-theme="midnight-noir"] .splash-intro__wordmark {
+  filter: invert(1) brightness(1.08);
 }
 
 /* 第一層 Google 4★/5★ 好評自動輪播條 */

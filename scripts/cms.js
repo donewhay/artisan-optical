@@ -39,7 +39,9 @@
   let studioContrast = 100;
 
   const BUILTIN_MEDIA = [
-    { path: "assets/images/brand-logo.jpg", name: "brand-logo.jpg", group: "builtin", deletable: false },
+    { path: "assets/images/brand-logo-circle.png", name: "brand-logo-circle.png", group: "builtin", deletable: false },
+    { path: "assets/images/brand-artisan-select.png", name: "brand-artisan-select.png", group: "builtin", deletable: false },
+    { path: "assets/images/brand-wordmark.png", name: "brand-wordmark.png", group: "builtin", deletable: false },
     { path: "assets/images/hero-lifestyle.jpg", name: "hero-lifestyle.jpg", group: "builtin", deletable: false },
     { path: "assets/images/frame-rosegold-front.jpg", name: "frame-rosegold-front.jpg", group: "builtin", deletable: false },
     { path: "assets/images/lens-hoya-side.jpg", name: "lens-hoya-side.jpg", group: "builtin", deletable: false },
@@ -904,7 +906,7 @@
         </div>
         <div class="cms-field">
           <label>最上方右邊圓形選單／管理按鈕 Logo 圖檔</label>
-          ${imgPickerHtml(data.brand.topRightLogoImg || "assets/images/brand-logo.jpg", 'data-brand-img="topRightLogoImg"')}
+          ${imgPickerHtml(data.brand.topRightLogoImg || "assets/images/brand-logo-circle.png", 'data-brand-img="topRightLogoImg"')}
         </div>
         <div class="cms-field">
           <label>首頁主視覺大圖</label>
