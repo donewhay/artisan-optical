@@ -25,11 +25,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles/tokens.css?v=4.5" />
-  <link rel="stylesheet" href="styles/layout.css?v=4.5" />
-  <link rel="stylesheet" href="styles/sections.css?v=4.5" />
-  <link rel="stylesheet" href="styles/stories-cms.css?v=4.5" />
-  <link rel="stylesheet" href="styles/visual-fx.css?v=4.5" />
+  <link rel="stylesheet" href="styles/tokens.css?v=4.6" />
+  <link rel="stylesheet" href="styles/layout.css?v=4.6" />
+  <link rel="stylesheet" href="styles/sections.css?v=4.6" />
+  <link rel="stylesheet" href="styles/stories-cms.css?v=4.6" />
+  <link rel="stylesheet" href="styles/visual-fx.css?v=4.6" />
 </head>
 <body>
   <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫：採用原版官方 Logo 與字標) -->
@@ -94,7 +94,9 @@
       <!-- 1. Sticky Optical Top Telemetry Bar -->
       <header class="top-bar">
         <a href="#top" class="brand-mark" id="brandLogoTrigger" aria-label="職人眼鏡 Artisan Optical（長按可開管理後台）">
-          <span class="brand-mark__seal" aria-hidden="true"></span>
+          <span class="brand-mark__logo-wrap">
+            <img id="topRightLogoImg" src="assets/images/brand-logo-circle.png" alt="職人眼鏡 Logo" />
+          </span>
           <span class="brand-mark__text">
             <span class="brand-mark__zh" id="brandZh">職人眼鏡</span>
             <span class="brand-mark__en" id="brandEn">ARTISAN OPTICAL</span>
@@ -106,8 +108,9 @@
           <span id="liveStatusLabel">13:00–22:00</span>
         </div>
 
-        <button type="button" class="menu-trigger menu-trigger--logo" id="openMenuBtn" aria-label="開啟選單與管理" aria-expanded="false">
-          <img id="topRightLogoImg" src="assets/images/brand-logo-circle.png" alt="職人眼鏡 Logo" />
+        <button type="button" class="menu-trigger" id="openMenuBtn" aria-label="開啟選單" aria-expanded="false">
+          <span></span>
+          <span></span>
         </button>
       </header>
 
@@ -663,9 +666,9 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/site-data.js?v=4.5"></script>
-  <script src="scripts/cloud-adapter.js?v=4.5"></script>
-  <script src="scripts/app.js?v=4.5"></script>
-  <script src="scripts/cms.js?v=4.5"></script>
+  <script src="data/site-data.js?v=4.6"></script>
+  <script src="scripts/cloud-adapter.js?v=4.6"></script>
+  <script src="scripts/app.js?v=4.6"></script>
+  <script src="scripts/cms.js?v=4.6"></script>
 </body>
 </html>

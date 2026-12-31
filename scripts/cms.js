@@ -905,7 +905,7 @@
           </div>
         </div>
         <div class="cms-field">
-          <label>最上方右邊圓形選單／管理按鈕 Logo 圖檔</label>
+          <label>最上方左上角公司圓形 Logo 圖檔（長按可開管理後台）</label>
           ${imgPickerHtml(data.brand.topRightLogoImg || "assets/images/brand-logo-circle.png", 'data-brand-img="topRightLogoImg"')}
         </div>
         <div class="cms-field">
@@ -1562,12 +1562,12 @@
       </div>
 
       <div class="cms-card" style="margin-top:14px;">
-        <div class="cms-card__head"><strong>⭐ 第一層 Google 4★／5★ 好評自動輪播設定</strong></div>
+        <div class="cms-card__head"><strong>⭐ 第一層 Google 5★ 好評自動輪播設定</strong></div>
         <label class="cms-toggle-row" style="margin-bottom:6px;">
-          <span>在網站第一層自動輪播 4★／5★ 顧客好評</span>
+          <span>在網站第一層自動輪播 Google 5★ 顧客好評</span>
           <input type="checkbox" id="cmsTopRevToggle" ${data.reviewsConfig && data.reviewsConfig.showTopCarousel ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--accent-seal);" />
         </label>
-        <p style="font-size:11px;color:var(--ink-muted);">三家門市的 Google 商家評論連結請於「公告與門市」各自貼上，系統會自動顯示直連按鈕並輪播下方 4–5 星評論。</p>
+        <p style="font-size:11px;color:var(--ink-muted);">三家門市的 Google 商家評論連結請於「公告與門市」各自貼上，系統會自動顯示直連按鈕並輪播下方 5 星評論。</p>
       </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">

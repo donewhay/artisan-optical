@@ -687,7 +687,10 @@
     const bar = document.getElementById("topReviewsBar");
     if (!bar) return;
     const cfg = siteData.reviewsConfig || { showTopCarousel: true };
-    const highReviews = (siteData.reviews || []).filter((r) => Number(r.stars || 5) >= 4);
+    const fiveStarReviews = (siteData.reviews || []).filter((r) => Number(r.stars || 5) === 5);
+    const highReviews = fiveStarReviews.length
+      ? fiveStarReviews
+      : (siteData.reviews || []).filter((r) => Number(r.stars || 5) >= 4);
 
     if (!cfg.showTopCarousel || !highReviews.length) {
       bar.classList.add("is-hidden");
@@ -707,7 +710,7 @@
 
     bar.innerHTML = `
       <div class="top-reviews__head">
-        <span class="top-reviews__badge"><i>★★★★★</i> Google 4–5★ 真實口碑</span>
+        <span class="top-reviews__badge"><i>★★★★★</i> Google 5★ 真實口碑</span>
         <div class="top-reviews__store-links">${storeLinks}</div>
       </div>
       <div class="top-reviews__stage">
