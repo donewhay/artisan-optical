@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:18:03 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:28:30 */
 window.ARTISAN_DATA = {
   "theme": "seoul-slate",
   "security": {
