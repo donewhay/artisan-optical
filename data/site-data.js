@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:57:37 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 16:26:10 */
 window.ARTISAN_DATA = {
   "theme": "seoul-slate",
   "security": {
@@ -65,10 +65,14 @@ window.ARTISAN_DATA = {
     },
     "heroInsetImg": "assets/images/uploads/img_20261231_145010_807.jpg",
     "heroInsetCode": "52口16  - 150",
-    "heroInsetLabel": "職人嚴選 ↗"
+    "heroInsetLabel": "職人嚴選 ↗",
+    "topRightLogoImg": "assets/images/brand-logo-circle.png"
   },
   "store": {
+    "id": "store_1",
+    "shortName": "龜山文青店",
     "name": "職人眼鏡・龜山文青店",
+    "enabled": true,
     "mrtBadge": "近機捷 A7 體大站",
     "address": "桃園市龜山區文青路 268 號",
     "landmark": "文青路 × 文學路交叉口・對面全家與停車場",
@@ -85,7 +89,8 @@ window.ARTISAN_DATA = {
       "現金 / 刷卡"
     ],
     "doorImg": "assets/images/store-door-sign.jpg",
-    "mapImg": ""
+    "mapImg": "",
+    "googleReviewUrl": "https://www.google.com/search?q=%E8%81%B7%E4%BA%BA%E7%9C%BC%E9%8F%A1-%E6%96%87%E9%9D%92%E5%BA%97&stick=H4sIAAAAAAAA_wFCAL3_CAYiJTB4MzQ0MmE3NzFlYmZhM2FjOToweDE2MmQ4ZjAzYTA0OTNmOGOiBRbogbfkurrnnLzpj6Et5paH6Z2S5bqXHgb04kIAAAA&hl=zh-TW&mat=CRWcSsV8YsJYElcB88OiL0otVfr52pIX7PLlaz3qBkOxaVin_4dOfQzPddMqAzzMqPSiNETYCL24UBvRCTvFhqlSZfnR1a_CFO6f1IIWvVpnpKI5t2IbcTPhBqwkU28J3-M&authuser=0&ved=1t:350944#mpd=~6395782708844993557/customers/reviews"
   },
   "booking": {
     "services": [
@@ -100,7 +105,15 @@ window.ARTISAN_DATA = {
       "15:00–18:00 下午時段",
       "18:00–21:00 晚間時段"
     ],
-    "holidays": []
+    "holidays": [],
+    "optometrists": [
+      "楊店長（資深驗光師）",
+      "陳驗光師",
+      "謝驗光師",
+      "驗光師",
+      "驗光師",
+      "驗光師"
+    ]
   },
   "stories": [
     {
@@ -621,5 +634,83 @@ window.ARTISAN_DATA = {
         "payload": "預約免費超音波洗框與調校保養"
       }
     ]
+  },
+  "stores": [
+    {
+      "id": "store_1",
+      "shortName": "龜山文青店",
+      "name": "職人眼鏡・龜山文青店",
+      "enabled": true,
+      "mrtBadge": "近機捷 A7 體大站",
+      "address": "桃園市龜山區文青路 268 號",
+      "landmark": "文青路 × 文學路交叉口・對面全家與停車場",
+      "hours": "週二至週日 13:00 – 22:00",
+      "closedNote": "每週一公休（連假或特休異動以官方 FB 粉專為準）",
+      "phone": "03-328-8318",
+      "openHour": 13,
+      "closeHour": 22,
+      "closedWeekday": 1,
+      "payments": [
+        "Apple Pay",
+        "LINE Pay",
+        "街口支付",
+        "現金 / 刷卡"
+      ],
+      "doorImg": "assets/images/store-door-sign.jpg",
+      "mapImg": "",
+      "googleReviewUrl": "https://www.google.com/search?q=%E8%81%B7%E4%BA%BA%E7%9C%BC%E9%8F%A1-%E6%96%87%E9%9D%92%E5%BA%97&stick=H4sIAAAAAAAA_wFCAL3_CAYiJTB4MzQ0MmE3NzFlYmZhM2FjOToweDE2MmQ4ZjAzYTA0OTNmOGOiBRbogbfkurrnnLzpj6Et5paH6Z2S5bqXHgb04kIAAAA&hl=zh-TW&mat=CRWcSsV8YsJYElcB88OiL0otVfr52pIX7PLlaz3qBkOxaVin_4dOfQzPddMqAzzMqPSiNETYCL24UBvRCTvFhqlSZfnR1a_CFO6f1IIWvVpnpKI5t2IbcTPhBqwkU28J3-M&authuser=0&ved=1t:350944#mpd=~6395782708844993557/customers/reviews"
+    },
+    {
+      "id": "store_2",
+      "shortName": "新莊民安店",
+      "name": "職人眼鏡・新莊民安店",
+      "enabled": true,
+      "mrtBadge": "新莊民安商圈",
+      "address": "新北市新莊區民安西路 244 號",
+      "landmark": "民安西路生活圈",
+      "hours": "週一至週日 11:30 – 22:00",
+      "closedNote": "最新營業與特休異動以官方 FB 粉專公告為準",
+      "phone": "02-8201-0505",
+      "openHour": 11,
+      "closeHour": 22,
+      "closedWeekday": 4,
+      "payments": [
+        "Apple Pay",
+        "LINE Pay",
+        "街口支付",
+        "現金 / 刷卡"
+      ],
+      "doorImg": "assets/images/space-main.jpg",
+      "mapImg": "assets/images/uploads/img_20261231_162536_914.jpg",
+      "googleReviewUrl": "https://www.google.com/search?q=%E8%81%B7%E4%BA%BA%E7%9C%BC%E9%8F%A1+%E6%B0%91%E5%AE%89%E8%A5%BF%E8%B7%AF&stick=H4sIAAAAAAAA_wFFALr_CAYiJTB4MzQ2ODFkNWYwNDJhYzQ1YjoweGE3OGI3Mzk5ZTg5NjY5ZmWiBRnogbfkurrnnLzpj6Eg5rCR5a6J6KW_6LevPHEn50UAAAA&hl=zh-TW&mat=CSYCTKcDnDV-ElYB88OiL1iCvHvKW8aPqEKM8gu2m8SafxhFcKGnJdFYeak1eWkcYZtI_f9aSYTtDutEAk-g0Tu14legIqlEYcCbW4zIkNIZZoYbyQsZIPT1gphreEE_Vg&authuser=0&ved=1t:350944#mpd=~9094346562050196006/customers/reviews"
+    }
+  ],
+  "lensPartners": {
+    "heading": "AUTHORIZED OPTICAL LENS PARTNERS",
+    "items": [
+      {
+        "brand": "HOYA",
+        "item": "日本光學",
+        "bgImg": ""
+      },
+      {
+        "brand": "SEIKO",
+        "item": "日本精工",
+        "bgImg": ""
+      },
+      {
+        "brand": "Kodak",
+        "item": "舒壓鏡片",
+        "bgImg": ""
+      },
+      {
+        "brand": "PENTAX",
+        "item": "精密光學",
+        "bgImg": ""
+      }
+    ]
+  },
+  "reviewsConfig": {
+    "showTopCarousel": true
   }
 };
