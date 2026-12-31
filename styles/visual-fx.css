@@ -751,3 +751,227 @@
   object-fit: cover;
 }
 
+/* =========================================================
+   V4.4 — 右上圓形公司 Logo 按鈕、第一層 Google 4-5★ 自動輪播、
+          多門市切換膠囊與可換背景圖之授權鏡片品牌卡
+   ========================================================= */
+.menu-trigger--logo {
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  overflow: hidden;
+  border: 1.5px solid var(--line-strong);
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(26, 25, 23, 0.1);
+}
+
+.menu-trigger--logo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 第一層 Google 4★/5★ 好評自動輪播條 */
+.top-reviews-bar {
+  margin: 14px var(--gutter) 14px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  box-shadow: var(--shadow-soft);
+}
+
+.top-reviews-bar.is-hidden {
+  display: none;
+}
+
+.top-reviews__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.top-reviews__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.top-reviews__badge i {
+  font-style: normal;
+  color: #e09a23;
+  letter-spacing: 1px;
+}
+
+.top-reviews__store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.g-review-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bg-wood-soft);
+  border: 1px solid var(--line-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: background 0.2s ease;
+}
+
+.g-review-pill:hover {
+  background: var(--bg-wood-warm);
+}
+
+.top-reviews__stage {
+  position: relative;
+  min-height: 66px;
+}
+
+.top-review-slide {
+  display: none;
+  animation: fadeSlideUp 0.45s var(--ease-out-expo);
+}
+
+.top-review-slide.is-active {
+  display: block;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top-review-slide__quote {
+  font-size: 12.2px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.top-review-slide__meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+}
+
+.top-review-slide__stars {
+  color: #e09a23;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+
+.top-reviews__dots {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+/* 三家門市切換膠囊列 */
+.store-tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.store-tab-btn {
+  flex: 1;
+  min-width: fit-content;
+  padding: 9px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.store-tab-btn.is-active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--ink-inverse);
+}
+
+[data-theme="midnight-noir"] .store-tab-btn.is-active {
+  background: var(--accent-seal);
+  border-color: var(--accent-seal);
+  color: #ffffff;
+}
+
+/* 可換背景圖的授權鏡片品牌卡 */
+.lens-brand-pill {
+  position: relative;
+  overflow: hidden;
+  min-height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.lens-brand-pill.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 17, 15, 0.56);
+  z-index: 0;
+}
+
+.lens-brand-pill.has-bg strong,
+.lens-brand-pill.has-bg span {
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* 口碑區三家店 Google 商家直連條 */
+.reviews-google-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.reviews-google-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.reviews-google-btn b {
+  color: #e09a23;
+}
+
+

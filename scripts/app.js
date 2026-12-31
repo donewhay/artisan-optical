@@ -124,9 +124,18 @@
 
   let showcaseCarouselTimer = null;
   let showcaseSlideIdx = 0;
+  let topReviewTimer = null;
+  let topReviewIdx = 0;
+  let activeStoreIdx = 0;
+
+  const DEFAULT_GOOGLE_WENQING =
+    "https://www.google.com/search?q=%E8%81%B7%E4%BA%BA%E7%9C%BC%E9%8F%A1-%E6%96%87%E9%9D%92%E5%BA%97&stick=H4sIAAAAAAAA_wFCAL3_CAYiJTB4MzQ0MmE3NzFlYmZhM2FjOToweDE2MmQ4ZjAzYTA0OTNmOGOiBRbogbfkurrnnLzpj6Et5paH6Z2S5bqXHgb04kIAAAA&hl=zh-TW&mat=CRWcSsV8YsJYElcB88OiL0otVfr52pIX7PLlaz3qBkOxaVin_4dOfQzPddMqAzzMqPSiNETYCL24UBvRCTvFhqlSZfnR1a_CFO6f1IIWvVpnpKI5t2IbcTPhBqwkU28J3-M&authuser=0&ved=1t:350944#mpd=~6395782708844993557/customers/reviews";
+  const DEFAULT_GOOGLE_MINAN =
+    "https://www.google.com/search?q=%E8%81%B7%E4%BA%BA%E7%9C%BC%E9%8F%A1+%E6%B0%91%E5%AE%89%E8%A5%BF%E8%B7%AF&stick=H4sIAAAAAAAA_wFFALr_CAYiJTB4MzQ2ODFkNWYwNDJhYzQ1YjoweGE3OGI3Mzk5ZTg5NjY5ZmWiBRnogbfkurrnnLzpj6Eg5rCR5a6J6KW_6LevPHEn50UAAAA&hl=zh-TW&mat=CSYCTKcDnDV-ElYB88OiL1iCvHvKW8aPqEKM8gu2m8SafxhFcKGnJdFYeak1eWkcYZtI_f9aSYTtDutEAk-g0Tu14legIqlEYcCbW4zIkNIZZoYbyQsZIPT1gphreEE_Vg&authuser=0&ved=1t:350944#mpd=~9094346562050196006/customers/reviews";
 
   function ensureExtendedDefaults() {
     if (!siteData.brand) siteData.brand = {};
+    if (!siteData.brand.topRightLogoImg) siteData.brand.topRightLogoImg = "assets/images/brand-logo.jpg";
     siteData.brand.heroOrb = Object.assign(
       {
         bgImg: "",
@@ -143,8 +152,89 @@
     if (!siteData.showcaseStrip || !Array.isArray(siteData.showcaseStrip.items)) {
       siteData.showcaseStrip = JSON.parse(JSON.stringify(DEFAULT_SHOWCASE));
     }
+
+    // 多門市陣列 (最多 3 家)：由舊版 store 無縫升級，預設附文青店與民安店 Google 評論連結
     if (!siteData.store) siteData.store = {};
-    if (typeof siteData.store.mapImg !== "string") siteData.store.mapImg = "";
+    if (!Array.isArray(siteData.stores) || !siteData.stores.length) {
+      const s0 = Object.assign(
+        {
+          id: "store_1",
+          shortName: "龜山文青店",
+          name: "職人眼鏡・龜山文青店",
+          enabled: true,
+          mrtBadge: "近機捷 A7 體大站",
+          address: "桃園市龜山區文青路 268 號",
+          landmark: "文青路 × 文學路交叉口・對面全家與停車場",
+          hours: "週二至週日 13:00 – 22:00",
+          closedNote: "每週一公休（連假或特休異動以官方 FB 粉專為準）",
+          phone: "03-328-8318",
+          openHour: 13,
+          closeHour: 22,
+          closedWeekday: 1,
+          payments: ["Apple Pay", "LINE Pay", "街口支付", "現金 / 刷卡"],
+          doorImg: "assets/images/store-door-sign.jpg",
+          mapImg: "",
+          googleReviewUrl: DEFAULT_GOOGLE_WENQING,
+        },
+        siteData.store
+      );
+      if (!s0.shortName) s0.shortName = "龜山文青店";
+      if (typeof s0.enabled !== "boolean") s0.enabled = true;
+      if (!s0.googleReviewUrl) s0.googleReviewUrl = DEFAULT_GOOGLE_WENQING;
+
+      const s1 = {
+        id: "store_2",
+        shortName: "新莊民安店",
+        name: "職人眼鏡・新莊民安店",
+        enabled: true,
+        mrtBadge: "新莊民安商圈",
+        address: "新北市新莊區民安西路 244 號",
+        landmark: "民安西路生活圈・停車便利",
+        hours: "週一至週日 11:30 – 22:00",
+        closedNote: "最新營業與特休異動以官方 FB 粉專公告為準",
+        phone: "02-8201-0505",
+        openHour: 11,
+        closeHour: 22,
+        closedWeekday: -1,
+        payments: ["Apple Pay", "LINE Pay", "街口支付", "現金 / 刷卡"],
+        doorImg: "assets/images/space-main.jpg",
+        mapImg: "",
+        googleReviewUrl: DEFAULT_GOOGLE_MINAN,
+      };
+      siteData.stores = [s0, s1];
+    }
+    siteData.store = siteData.stores[0];
+
+    // 預約驗光師 6 人名單預設
+    if (!siteData.booking) siteData.booking = {};
+    if (!Array.isArray(siteData.booking.optometrists) || !siteData.booking.optometrists.length) {
+      siteData.booking.optometrists = [
+        "林店長（資深驗光師）",
+        "陳驗光師",
+        "張驗光師",
+        "黃驗光師",
+        "王驗光師",
+        "劉驗光師",
+      ];
+    }
+
+    // 國際授權鏡片品牌區（標題＋4 品牌／品項／背景圖皆可改）
+    if (!siteData.lensPartners || !Array.isArray(siteData.lensPartners.items)) {
+      siteData.lensPartners = {
+        heading: "AUTHORIZED OPTICAL LENS PARTNERS",
+        items: [
+          { brand: "HOYA", item: "日本光學", bgImg: "" },
+          { brand: "SEIKO", item: "日本精工", bgImg: "" },
+          { brand: "Kodak", item: "舒壓鏡片", bgImg: "" },
+          { brand: "PENTAX", item: "精密光學", bgImg: "" },
+        ],
+      };
+    }
+
+    // 第一層 Google 4★/5★ 好評輪播開關
+    if (!siteData.reviewsConfig) {
+      siteData.reviewsConfig = { showTopCarousel: true };
+    }
   }
 
   function renderAll() {
@@ -154,10 +244,12 @@
     renderBrandAndStore();
     renderHeroOrb();
     renderShowcaseStrip();
+    renderTopReviewsBar();
     renderStoriesTray();
     renderThinnessLab();
     renderLookbook();
     renderPlans();
+    renderLensPartners();
     renderAtelier();
     renderContacts();
     renderReviewsAndFaq();
@@ -322,6 +414,8 @@
 
     document.getElementById("brandZh").textContent = brand.zhName;
     document.getElementById("brandEn").textContent = brand.enName;
+    const topLogoImg = document.getElementById("topRightLogoImg");
+    if (topLogoImg) topLogoImg.src = brand.topRightLogoImg || "assets/images/brand-logo.jpg";
     document.getElementById("heroZhTitle").textContent = brand.zhName;
     const splashZh = document.getElementById("splashZh");
     if (splashZh) splashZh.textContent = brand.zhName;
@@ -339,13 +433,40 @@
     const insetLabelEl = document.getElementById("heroInsetLabel");
     if (insetLabelEl) insetLabelEl.textContent = brand.heroInsetLabel || "職人嚴選 ↗";
 
-    // 門市資訊 + 自訂地圖圖片或向量地圖切換
-    document.getElementById("storeDoorImg").src = store.doorImg || "assets/images/store-door-sign.jpg";
+    // 多門市切換與當前選中門市資訊渲染
+    const enabledStores = (siteData.stores || []).filter((s) => s.enabled !== false);
+    const activeStores = enabledStores.length ? enabledStores : siteData.stores || [store];
+    if (activeStoreIdx >= activeStores.length) activeStoreIdx = 0;
+    const curStore = activeStores[activeStoreIdx] || store;
+
+    const tabsEl = document.getElementById("storeTabs");
+    if (tabsEl) {
+      if (activeStores.length > 1) {
+        tabsEl.style.display = "flex";
+        tabsEl.innerHTML = activeStores
+          .map(
+            (s, i) =>
+              `<button type="button" class="store-tab-btn ${i === activeStoreIdx ? "is-active" : ""}" data-store-tab="${i}">${esc(s.shortName || s.name)}</button>`
+          )
+          .join("");
+        tabsEl.querySelectorAll("[data-store-tab]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            activeStoreIdx = Number(btn.dataset.storeTab);
+            renderBrandAndStore();
+          })
+        );
+      } else {
+        tabsEl.style.display = "none";
+        tabsEl.innerHTML = "";
+      }
+    }
+
+    document.getElementById("storeDoorImg").src = curStore.doorImg || "assets/images/store-door-sign.jpg";
     const customMapImg = document.getElementById("storeCustomMapImg");
     const vectorMapSvg = document.getElementById("storeVectorMapSvg");
     if (customMapImg && vectorMapSvg) {
-      if (store.mapImg && store.mapImg.trim()) {
-        customMapImg.src = store.mapImg.trim();
+      if (curStore.mapImg && curStore.mapImg.trim()) {
+        customMapImg.src = curStore.mapImg.trim();
         customMapImg.style.display = "block";
         vectorMapSvg.style.display = "none";
       } else {
@@ -353,29 +474,32 @@
         vectorMapSvg.style.display = "block";
       }
     }
-    document.getElementById("storeName").textContent = store.name;
-    document.getElementById("storeMrtBadge").textContent = store.mrtBadge;
-    document.getElementById("storeAddress").textContent = store.address;
-    document.getElementById("storeLandmark").textContent = store.landmark;
-    document.getElementById("storeHours").textContent = store.hours;
-    document.getElementById("storeClosedNote").textContent = store.closedNote;
+    document.getElementById("storeName").textContent = curStore.name;
+    document.getElementById("storeMrtBadge").textContent = curStore.mrtBadge || "";
+    document.getElementById("storeAddress").textContent = curStore.address;
+    document.getElementById("storeLandmark").textContent = curStore.landmark || "";
+    document.getElementById("storeHours").textContent = curStore.hours;
+    document.getElementById("storeClosedNote").textContent = curStore.closedNote || "";
 
-    const cleanTel = (store.phone || "").replace(/[^0-9+]/g, "");
+    const cleanTel = (curStore.phone || "").replace(/[^0-9+]/g, "");
     const phoneLink = document.getElementById("storePhoneLink");
-    phoneLink.textContent = store.phone;
+    phoneLink.textContent = curStore.phone;
     phoneLink.href = `tel:${cleanTel}`;
     document.getElementById("storeCallBtn").href = `tel:${cleanTel}`;
 
-    const mapQuery = encodeURIComponent(`${store.address} ${brand.zhName}`);
+    const mapQuery = encodeURIComponent(`${curStore.address} ${brand.zhName}`);
     document.getElementById("storeMapLink").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
-    document.getElementById("storePayBadges").innerHTML = (store.payments || [])
+    document.getElementById("storePayBadges").innerHTML = (curStore.payments || [])
       .map((p) => `<span class="pay-badge">${esc(p)}</span>`)
       .join("");
 
-    // 社群快捷列 (FB / LINE / IG 依填寫自動顯示)
+    // 社群與 Google 商家評論快捷列
     const socialChips = [];
     const footerLinks = [];
+    if (curStore.googleReviewUrl) {
+      socialChips.push(`<a href="${esc(curStore.googleReviewUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip">⭐ 查看本店 Google 評論 ↗</a>`);
+    }
     if (brand.fbUrl) {
       socialChips.push(`<a href="${esc(brand.fbUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip">Facebook 粉專 ↗</a>`);
       footerLinks.push(`<a href="${esc(brand.fbUrl)}" target="_blank" rel="noopener noreferrer">Facebook 官方粉專 ↗</a>`);
@@ -388,7 +512,7 @@
       socialChips.push(`<a href="${esc(brand.igUrl)}" target="_blank" rel="noopener noreferrer" class="social-chip social-chip--ig">Instagram ↗</a>`);
       footerLinks.push(`<a href="${esc(brand.igUrl)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`);
     }
-    footerLinks.push(`<a href="tel:${cleanTel}">${esc(store.phone)}</a>`);
+    footerLinks.push(`<a href="tel:${cleanTel}">${esc(curStore.phone)}</a>`);
 
     document.getElementById("storeSocialRow").innerHTML = socialChips.join("");
     document.getElementById("footerSocialLinks").innerHTML = footerLinks.join("");
@@ -553,6 +677,95 @@
     container.querySelectorAll("[data-sc-idx]").forEach((btn) => {
       btn.addEventListener("click", () => triggerShowcaseAction(items[Number(btn.dataset.scIdx)]));
     });
+  }
+
+  // 第一層 Google 4★/5★ 好評自動輪播條 + 三家門市商家評論直連
+  function renderTopReviewsBar() {
+    clearInterval(topReviewTimer);
+    const bar = document.getElementById("topReviewsBar");
+    if (!bar) return;
+    const cfg = siteData.reviewsConfig || { showTopCarousel: true };
+    const highReviews = (siteData.reviews || []).filter((r) => Number(r.stars || 5) >= 4);
+
+    if (!cfg.showTopCarousel || !highReviews.length) {
+      bar.classList.add("is-hidden");
+      bar.innerHTML = "";
+      return;
+    }
+    bar.classList.remove("is-hidden");
+    if (topReviewIdx >= highReviews.length) topReviewIdx = 0;
+
+    const storeLinks = (siteData.stores || [])
+      .filter((s) => s.enabled !== false && s.googleReviewUrl)
+      .map(
+        (s) =>
+          `<a href="${esc(s.googleReviewUrl)}" target="_blank" rel="noopener noreferrer" class="g-review-pill">${esc(s.shortName || s.name)} ↗</a>`
+      )
+      .join("");
+
+    bar.innerHTML = `
+      <div class="top-reviews__head">
+        <span class="top-reviews__badge"><i>★★★★★</i> Google 4–5★ 真實口碑</span>
+        <div class="top-reviews__store-links">${storeLinks}</div>
+      </div>
+      <div class="top-reviews__stage">
+        ${highReviews
+          .map((r, i) => {
+            const stCount = Math.max(4, Math.min(5, Number(r.stars) || 5));
+            return `
+              <div class="top-review-slide ${i === topReviewIdx ? "is-active" : ""}" data-tr-slide="${i}">
+                <p class="top-review-slide__quote">「${esc(r.quote)}」</p>
+                <div class="top-review-slide__meta">
+                  <span><strong style="color:var(--ink-primary);">${esc(r.author)}</strong> · ${esc(r.tag)}</span>
+                  <span class="top-review-slide__stars">${"★".repeat(stCount)}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+      ${
+        highReviews.length > 1
+          ? `<div class="top-reviews__dots">${highReviews
+              .map((_, i) => `<button type="button" class="sc-dot ${i === topReviewIdx ? "is-active" : ""}" data-tr-dot="${i}" aria-label="好評 ${i + 1}"></button>`)
+              .join("")}</div>`
+          : ""
+      }
+    `;
+
+    const setIdx = (idx) => {
+      topReviewIdx = (idx + highReviews.length) % highReviews.length;
+      bar.querySelectorAll("[data-tr-slide]").forEach((el, i) => el.classList.toggle("is-active", i === topReviewIdx));
+      bar.querySelectorAll("[data-tr-dot]").forEach((el, i) => el.classList.toggle("is-active", i === topReviewIdx));
+    };
+
+    bar.querySelectorAll("[data-tr-dot]").forEach((d) => d.addEventListener("click", () => setIdx(Number(d.dataset.trDot))));
+    if (highReviews.length > 1) {
+      topReviewTimer = setInterval(() => setIdx(topReviewIdx + 1), 4200);
+    }
+  }
+
+  // 國際授權鏡片品牌區（標題 + 4 格品牌／品項／背景圖皆動態渲染）
+  function renderLensPartners() {
+    const lp = siteData.lensPartners || {};
+    const labelEl = document.getElementById("lensPartnersLabel");
+    const gridEl = document.getElementById("lensPartnersGrid");
+    if (labelEl) labelEl.textContent = lp.heading || "AUTHORIZED OPTICAL LENS PARTNERS";
+    if (!gridEl) return;
+    const items = lp.items || [];
+    gridEl.style.gridTemplateColumns = `repeat(${Math.min(4, Math.max(2, items.length))}, 1fr)`;
+    gridEl.innerHTML = items
+      .map((it) => {
+        const hasBg = !!(it.bgImg && it.bgImg.trim());
+        const bgStyle = hasBg ? `style="background-image:url('${esc(it.bgImg.trim())}')" ` : "";
+        return `
+          <div class="lens-brand-pill ${hasBg ? "has-bg" : ""}" ${bgStyle}>
+            <strong>${esc(it.brand)}</strong>
+            <span>${esc(it.item)}</span>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   function getActiveStories() {
@@ -765,6 +978,17 @@
   }
 
   function renderReviewsAndFaq() {
+    const gBar = document.getElementById("reviewsGoogleBar");
+    if (gBar) {
+      const storeLinks = (siteData.stores || []).filter((s) => s.enabled !== false && s.googleReviewUrl);
+      gBar.innerHTML = storeLinks
+        .map(
+          (s) =>
+            `<a href="${esc(s.googleReviewUrl)}" target="_blank" rel="noopener noreferrer" class="reviews-google-btn"><b>★</b> ${esc(s.shortName || s.name)} Google 評論 ↗</a>`
+        )
+        .join("");
+    }
+
     document.getElementById("reviewsTrack").innerHTML = (siteData.reviews || [])
       .map((rev) => {
         const stars = "★".repeat(Math.max(1, Math.min(5, Number(rev.stars) || 5)));
@@ -806,6 +1030,18 @@
 
   function renderBookingFormOptions() {
     const bk = siteData.booking || {};
+    // 1. 門市選擇（多門市自動顯示）
+    const activeStores = (siteData.stores || []).filter((s) => s.enabled !== false);
+    const storeGroup = document.getElementById("bookStoreGroup");
+    const storeSelect = document.getElementById("bookStore");
+    if (storeSelect && storeGroup) {
+      storeSelect.innerHTML = activeStores
+        .map((s) => `<option value="${esc(s.name)}（${esc(s.address)}）">${esc(s.name)}</option>`)
+        .join("");
+      storeGroup.style.display = activeStores.length > 0 ? "" : "none";
+    }
+
+    // 2. 服務項目
     const services = bk.services || ["一般配鏡／日韓選框"];
     if (!selectedService || !services.includes(selectedService)) {
       selectedService = services[0];
@@ -826,6 +1062,16 @@
       });
     });
 
+    // 3. 熟悉的驗光師 (不指定 + 6 位名單)
+    const optSelect = document.getElementById("bookOptometrist");
+    if (optSelect) {
+      const opts = (bk.optometrists || []).filter((n) => n && n.trim());
+      optSelect.innerHTML =
+        `<option value="不指定（由門市安排）">不指定（由門市安排）</option>` +
+        opts.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+    }
+
+    // 4. 時段
     const slotSelect = document.getElementById("bookSlot");
     const slots = bk.slots || ["13:00–15:00 午後時段", "15:00–18:00 下午時段", "18:00–21:00 晚間時段"];
     slotSelect.innerHTML = slots.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
@@ -1231,19 +1477,25 @@
 
   document.getElementById("bookingForm").addEventListener("submit", (e) => {
     e.preventDefault();
+    const chosenStoreEl = document.getElementById("bookStore");
+    const chosenOptEl = document.getElementById("bookOptometrist");
     const name = document.getElementById("bookName").value.trim() || "貴賓";
+    const phone = (document.getElementById("bookPhone") && document.getElementById("bookPhone").value.trim()) || "未填寫";
     const date = bookDateInput.value || "近期方便時段";
     const slot = document.getElementById("bookSlot").value;
     const note = bookNoteInput.value.trim() || "無特別備註";
     const { brand, store } = siteData;
+    const storeText = (chosenStoreEl && chosenStoreEl.value) || `${store.name}（${store.address}）`;
+    const optText = (chosenOptEl && chosenOptEl.value) || "不指定（由門市安排）";
 
     const msg = [
       `【${brand.zhName} ${brand.enName}・預約諮詢】`,
-      `門市：${store.name}（${store.address}）`,
-      `稱呼：${name}`,
-      `項目：${selectedService}`,
-      `時間：${date}（${slot}）`,
-      `備註：${note}`,
+      `預約門市：${storeText}`,
+      `熟悉驗光師：${optText}`,
+      `預約確認回覆聯絡資料：${name} / ${phone}`,
+      `預約項目：${selectedService}`,
+      `希望時間：${date}（${slot}）`,
+      `度數／備註：${note}`,
       "請問此時段方便安排驗光與試戴嗎？謝謝！",
     ].join("\n");
 

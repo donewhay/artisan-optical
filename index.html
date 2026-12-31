@@ -25,11 +25,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles/tokens.css?v=4.3" />
-  <link rel="stylesheet" href="styles/layout.css?v=4.3" />
-  <link rel="stylesheet" href="styles/sections.css?v=4.3" />
-  <link rel="stylesheet" href="styles/stories-cms.css?v=4.3" />
-  <link rel="stylesheet" href="styles/visual-fx.css?v=4.3" />
+  <link rel="stylesheet" href="styles/tokens.css?v=4.4" />
+  <link rel="stylesheet" href="styles/layout.css?v=4.4" />
+  <link rel="stylesheet" href="styles/sections.css?v=4.4" />
+  <link rel="stylesheet" href="styles/stories-cms.css?v=4.4" />
+  <link rel="stylesheet" href="styles/visual-fx.css?v=4.4" />
 </head>
 <body>
   <!-- Optical Focus Splash Intro (進站 1 秒光學對焦開場動畫) -->
@@ -106,9 +106,8 @@
           <span id="liveStatusLabel">13:00–22:00</span>
         </div>
 
-        <button type="button" class="menu-trigger" id="openMenuBtn" aria-label="開啟選單" aria-expanded="false">
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-trigger menu-trigger--logo" id="openMenuBtn" aria-label="開啟選單與管理" aria-expanded="false">
+          <img id="topRightLogoImg" src="assets/images/brand-logo.jpg" alt="職人眼鏡 Logo" />
         </button>
       </header>
 
@@ -181,6 +180,9 @@
 
       <!-- 3. 黃金動態焦點櫥窗帶 (支援圖檔+文字、3 種動態模式，取代原抽象刻度) -->
       <section class="showcase-strip" id="showcaseStrip" aria-label="職人動態精選櫥窗"></section>
+
+      <!-- 3.5 第一層 Google 4★/5★ 好評自動輪播條 + 三家門市 Google 商家直連 -->
+      <section class="top-reviews-bar" id="topReviewsBar" aria-label="Google 商家高星好評輪播"></section>
 
       <!-- ===== 可自由開關與上下重排的動態章節容器 ===== -->
       <div id="dynamicSectionsContainer">
@@ -261,13 +263,8 @@
           </div>
           <div class="ticket-stack" id="ticketAccordion"></div>
           <div class="lens-brands">
-            <div class="lens-brands__label">AUTHORIZED OPTICAL LENS PARTNERS</div>
-            <div class="lens-brands__grid">
-              <div class="lens-brand-pill"><strong>HOYA</strong><span>日本光學</span></div>
-              <div class="lens-brand-pill"><strong>SEIKO</strong><span>日本精工</span></div>
-              <div class="lens-brand-pill"><strong>Kodak</strong><span>舒壓鏡片</span></div>
-              <div class="lens-brand-pill"><strong>PENTAX</strong><span>精密光學</span></div>
-            </div>
+            <div class="lens-brands__label" id="lensPartnersLabel">AUTHORIZED OPTICAL LENS PARTNERS</div>
+            <div class="lens-brands__grid" id="lensPartnersGrid"></div>
           </div>
         </section>
 
@@ -351,6 +348,7 @@
               <h2 class="sec-head__zh">在地真實口碑・配鏡問答</h2>
             </div>
           </div>
+          <div class="reviews-google-bar" id="reviewsGoogleBar"></div>
           <div class="reviews-track no-scrollbar" id="reviewsTrack"></div>
           <div class="faq-list" id="faqList"></div>
         </section>
@@ -364,6 +362,9 @@
               <h2 class="sec-head__zh">門市資訊・建築指南</h2>
             </div>
           </div>
+
+          <!-- 多門市切換膠囊列（2~3 家門市時自動出現） -->
+          <div class="store-tabs no-scrollbar" id="storeTabs"></div>
 
           <div class="store-hero-card">
             <div class="store-door-img">
@@ -540,13 +541,27 @@
     </div>
 
     <form id="bookingForm">
+      <div class="form-group" id="bookStoreGroup">
+        <label class="form-label" for="bookStore">選擇預約門市</label>
+        <select class="form-control" id="bookStore"></select>
+      </div>
       <div class="form-group">
         <span class="form-label">想預約的服務項目</span>
         <div class="chip-select" id="serviceChips"></div>
       </div>
       <div class="form-group">
-        <label class="form-label" for="bookName">您的稱呼</label>
-        <input class="form-control" id="bookName" type="text" placeholder="例如：林小姐 / 陳先生" required />
+        <label class="form-label" for="bookOptometrist">熟悉的驗光師（可指定或由門市安排）</label>
+        <select class="form-control" id="bookOptometrist"></select>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label class="form-label" for="bookName">預約確認回覆・姓名 *</label>
+          <input class="form-control" id="bookName" type="text" placeholder="請輸入您的姓名" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="bookPhone">預約確認回覆・電話 *</label>
+          <input class="form-control" id="bookPhone" type="tel" placeholder="09xx-xxx-xxx" required />
+        </div>
       </div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
         <div class="form-group">
@@ -643,9 +658,9 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/site-data.js?v=4.3"></script>
-  <script src="scripts/cloud-adapter.js?v=4.3"></script>
-  <script src="scripts/app.js?v=4.3"></script>
-  <script src="scripts/cms.js?v=4.3"></script>
+  <script src="data/site-data.js?v=4.4"></script>
+  <script src="scripts/cloud-adapter.js?v=4.4"></script>
+  <script src="scripts/app.js?v=4.4"></script>
+  <script src="scripts/cms.js?v=4.4"></script>
 </body>
 </html>

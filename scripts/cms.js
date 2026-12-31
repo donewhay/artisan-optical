@@ -39,6 +39,7 @@
   let studioContrast = 100;
 
   const BUILTIN_MEDIA = [
+    { path: "assets/images/brand-logo.jpg", name: "brand-logo.jpg", group: "builtin", deletable: false },
     { path: "assets/images/hero-lifestyle.jpg", name: "hero-lifestyle.jpg", group: "builtin", deletable: false },
     { path: "assets/images/frame-rosegold-front.jpg", name: "frame-rosegold-front.jpg", group: "builtin", deletable: false },
     { path: "assets/images/lens-hoya-side.jpg", name: "lens-hoya-side.jpg", group: "builtin", deletable: false },
@@ -902,6 +903,10 @@
           </div>
         </div>
         <div class="cms-field">
+          <label>最上方右邊圓形選單／管理按鈕 Logo 圖檔</label>
+          ${imgPickerHtml(data.brand.topRightLogoImg || "assets/images/brand-logo.jpg", 'data-brand-img="topRightLogoImg"')}
+        </div>
+        <div class="cms-field">
           <label>首頁主視覺大圖</label>
           ${imgPickerHtml(data.brand.heroMainImg, 'data-brand-img="heroMainImg"')}
         </div>
@@ -1065,6 +1070,7 @@
       btn.addEventListener("click", () => { const [i, d] = btn.dataset.mvSec.split(":").map(Number); if (moveItem(data.sections, i, d)) syncAndRender(true); })
     );
     bindImageStudioTriggers((attr) => {
+      if (attr.includes("topRightLogoImg")) return (url) => { data.brand.topRightLogoImg = url; syncAndRender(true); };
       if (attr.includes("heroMainImg")) return (url) => { data.brand.heroMainImg = url; syncAndRender(true); };
       if (attr.includes("heroInsetImg")) return (url) => { data.brand.heroInsetImg = url; syncAndRender(true); };
       if (attr.includes("orbBgImg")) return (url) => { data.brand.heroOrb.bgImg = url; syncAndRender(true); };
@@ -1072,9 +1078,16 @@
     });
   }
 
-  // ===== TAB 3: 公告排程、門市資訊、LINE/IG 與連假預約設定 =====
+  // ===== TAB 3: 公告排程、最多三家門市管理、LINE/IG、6 位驗光師與連假預約 =====
   function renderGeneralEditor(data) {
-    const { brand, store, booking } = data;
+    const { brand, booking } = data;
+    const stores = data.stores || [data.store];
+    data.stores = stores;
+    if (!Array.isArray(booking.optometrists)) {
+      booking.optometrists = ["林店長（資深驗光師）", "陳驗光師", "張驗光師", "黃驗光師", "王驗光師", "劉驗光師"];
+    }
+    while (booking.optometrists.length < 6) booking.optometrists.push("");
+
     cmsBody.innerHTML = `
       <div class="cms-card">
         <div class="cms-card__head"><strong>頂部活動公告 × 自動倒數排程</strong></div>
@@ -1092,53 +1105,93 @@
       <div class="cms-card">
         <div class="cms-card__head"><strong>官方社群連結（FB / LINE / IG）</strong></div>
         <div class="cms-field"><label>Facebook 粉絲專頁網址</label><input class="cms-input" data-br="fbUrl" value="${escAttr(brand.fbUrl)}" /></div>
-        <div class="cms-field"><label>LINE 官方帳號網址（填入後門市與預約將出現綠色 LINE 按鈕）</label><input class="cms-input" data-br="lineUrl" placeholder="例如：https://lin.ee/xxxxxxx" value="${escAttr(brand.lineUrl || "")}" /></div>
+        <div class="cms-field"><label>LINE 官方帳號網址（填入後出現綠色 LINE 按鈕）</label><input class="cms-input" data-br="lineUrl" placeholder="例如：https://lin.ee/xxxxxxx" value="${escAttr(brand.lineUrl || "")}" /></div>
         <div class="cms-field"><label>Instagram 網址（選填）</label><input class="cms-input" data-br="igUrl" placeholder="例如：https://instagram.com/..." value="${escAttr(brand.igUrl || "")}" /></div>
       </div>
 
-      <div class="cms-card">
-        <div class="cms-card__head"><strong>門市基本資訊、門面照片與地圖圖檔</strong></div>
-        <div class="cms-field"><label>門市門面照</label>${imgPickerHtml(store.doorImg, 'data-store-img="doorImg"')}</div>
-        <div class="cms-field">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <label style="margin:0;">自訂位置地圖圖片（留空則顯示內建建築風向量地圖）</label>
-            ${store.mapImg ? `<button type="button" class="cms-mini-btn" id="clearStoreMapBtn">恢復向量地圖</button>` : ""}
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
+        <strong style="font-size:13px;">🏪 門市資訊管理（共 ${stores.length} / 3 家）</strong>
+        ${stores.length < 3 ? `<button type="button" class="cms-mini-btn" id="addStoreBtn">＋ 新增第 ${stores.length + 1} 家門市</button>` : `<span style="font-size:11px;color:var(--ink-muted);">已達上限 3 家</span>`}
+      </div>
+
+      ${stores
+        .map(
+          (st, si) => `
+        <div class="cms-card">
+          <div class="cms-card__head">
+            <label style="display:flex;align-items:center;gap:7px;cursor:pointer;">
+              <input type="checkbox" data-st-en="${si}" ${st.enabled !== false ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--accent-seal);" />
+              <strong>門市 #${si + 1}：${escAttr(st.shortName || st.name)}</strong>
+            </label>
+            ${stores.length > 1 ? `<button type="button" class="cms-mini-btn cms-mini-btn--danger" data-del-store="${si}">刪除</button>` : ""}
           </div>
-          ${imgPickerHtml(store.mapImg || "", 'data-store-img="mapImg"')}
-        </div>
-        <div class="cms-grid-2">
-          <div class="cms-field"><label>門市名稱</label><input class="cms-input" data-store="name" value="${escAttr(store.name)}" /></div>
-          <div class="cms-field"><label>交通徽章</label><input class="cms-input" data-store="mrtBadge" value="${escAttr(store.mrtBadge)}" /></div>
-        </div>
-        <div class="cms-field"><label>地址</label><input class="cms-input" data-store="address" value="${escAttr(store.address)}" /></div>
-        <div class="cms-field"><label>地標與停車說明</label><input class="cms-input" data-store="landmark" value="${escAttr(store.landmark)}" /></div>
-        <div class="cms-grid-2">
-          <div class="cms-field"><label>營業時間文字</label><input class="cms-input" data-store="hours" value="${escAttr(store.hours)}" /></div>
-          <div class="cms-field"><label>電話</label><input class="cms-input" data-store="phone" value="${escAttr(store.phone)}" /></div>
-        </div>
-        <div class="cms-grid-2">
-          <div class="cms-field"><label>公休說明文字</label><input class="cms-input" data-store="closedNote" value="${escAttr(store.closedNote)}" /></div>
+          <div class="cms-grid-2">
+            <div class="cms-field"><label>分店簡稱（切換膠囊字）</label><input class="cms-input" data-msi="${si}" data-k="shortName" value="${escAttr(st.shortName || "")}" /></div>
+            <div class="cms-field"><label>交通徽章</label><input class="cms-input" data-msi="${si}" data-k="mrtBadge" value="${escAttr(st.mrtBadge || "")}" /></div>
+          </div>
+          <div class="cms-field"><label>門市全名</label><input class="cms-input" data-msi="${si}" data-k="name" value="${escAttr(st.name || "")}" /></div>
+          <div class="cms-field"><label>地址</label><input class="cms-input" data-msi="${si}" data-k="address" value="${escAttr(st.address || "")}" /></div>
+          <div class="cms-field"><label>地標與停車說明</label><input class="cms-input" data-msi="${si}" data-k="landmark" value="${escAttr(st.landmark || "")}" /></div>
+          <div class="cms-grid-2">
+            <div class="cms-field"><label>營業時間</label><input class="cms-input" data-msi="${si}" data-k="hours" value="${escAttr(st.hours || "")}" /></div>
+            <div class="cms-field"><label>電話</label><input class="cms-input" data-msi="${si}" data-k="phone" value="${escAttr(st.phone || "")}" /></div>
+          </div>
+          <div class="cms-grid-2">
+            <div class="cms-field"><label>公休備註</label><input class="cms-input" data-msi="${si}" data-k="closedNote" value="${escAttr(st.closedNote || "")}" /></div>
+            <div class="cms-field">
+              <label>固定公休星期</label>
+              <select class="cms-select" data-msi-day="${si}">
+                <option value="-1" ${st.closedWeekday === -1 ? "selected" : ""}>無固定公休</option>
+                <option value="1" ${st.closedWeekday === 1 ? "selected" : ""}>每週一公休</option>
+                <option value="2" ${st.closedWeekday === 2 ? "selected" : ""}>每週二公休</option>
+                <option value="3" ${st.closedWeekday === 3 ? "selected" : ""}>每週三公休</option>
+                <option value="4" ${st.closedWeekday === 4 ? "selected" : ""}>每週四公休</option>
+                <option value="0" ${st.closedWeekday === 0 ? "selected" : ""}>每週日公休</option>
+              </select>
+            </div>
+          </div>
           <div class="cms-field">
-            <label>固定公休星期</label>
-            <select class="cms-select" id="cmsClosedDay">
-              <option value="-1" ${store.closedWeekday === -1 ? "selected" : ""}>無固定公休</option>
-              <option value="1" ${store.closedWeekday === 1 ? "selected" : ""}>每週一公休</option>
-              <option value="2" ${store.closedWeekday === 2 ? "selected" : ""}>每週二公休</option>
-              <option value="3" ${store.closedWeekday === 3 ? "selected" : ""}>每週三公休</option>
-              <option value="4" ${store.closedWeekday === 4 ? "selected" : ""}>每週四公休</option>
-              <option value="0" ${store.closedWeekday === 0 ? "selected" : ""}>每週日公休</option>
-            </select>
+            <label>⭐ 本店 Google 商家評論連結（會顯示在第一層輪播與口碑區）</label>
+            <input class="cms-input" data-msi="${si}" data-k="googleReviewUrl" placeholder="貼上 Google 商家評論網址..." value="${escAttr(st.googleReviewUrl || "")}" />
+          </div>
+          <div class="cms-field"><label>支付方式（逗號分隔）</label><input class="cms-input" data-msi-pay="${si}" value="${escAttr((st.payments || []).join(", "))}" /></div>
+          <div class="cms-field"><label>門市門面照</label>${imgPickerHtml(st.doorImg || "", `data-msi="${si}" data-k="doorImg"`)}</div>
+          <div class="cms-field" style="margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <label style="margin:0;">自訂位置地圖圖檔（留空使用內建向量地圖）</label>
+              ${st.mapImg ? `<button type="button" class="cms-mini-btn" data-clear-smap="${si}">恢復向量地圖</button>` : ""}
+            </div>
+            ${imgPickerHtml(st.mapImg || "", `data-msi="${si}" data-k="mapImg"`)}
           </div>
         </div>
-        <div class="cms-field"><label>支付方式（逗號分隔）</label><input class="cms-input" id="cmsPayments" value="${escAttr((store.payments || []).join(", "))}" /></div>
+      `
+        )
+        .join("")}
+
+      <div class="cms-card">
+        <div class="cms-card__head"><strong>👨‍⚕️ 預約選項・熟悉的驗光師名單（6 位）</strong></div>
+        <p style="font-size:11px;color:var(--ink-muted);margin-bottom:8px;">前台預約表單會自動提供「不指定（由門市安排）」以及以下 6 位驗光師名單（留空則不顯示該列）。</p>
+        <div class="cms-grid-2">
+          ${booking.optometrists
+            .slice(0, 6)
+            .map(
+              (name, oi) => `
+            <div class="cms-field">
+              <label>驗光師名單 #${oi + 1}</label>
+              <input class="cms-input" data-opt="${oi}" placeholder="輸入姓名或稱呼" value="${escAttr(name)}" />
+            </div>
+          `
+            )
+            .join("")}
+        </div>
       </div>
 
       <div class="cms-card">
-        <div class="cms-card__head"><strong>預約選項與特定連假公休日</strong></div>
+        <div class="cms-card__head"><strong>📅 預約服務項目、時段與連假公休日</strong></div>
         <div class="cms-field"><label>可預約服務項目（一行一項）</label><textarea class="cms-textarea" id="cmsBookServices">${escAttr((booking.services || []).join("\n"))}</textarea></div>
         <div class="cms-field"><label>可預約時段（一行一項）</label><textarea class="cms-textarea" id="cmsBookSlots">${escAttr((booking.slots || []).join("\n"))}</textarea></div>
         <div class="cms-field">
-          <label>新增特定特休／連假公休日（顧客選到會自動顯示警告）</label>
+          <label>新增特定特休／連假公休日</label>
           <div style="display:flex;gap:8px;">
             <input type="date" class="cms-input" id="newHolidayDate" />
             <button type="button" class="cms-mini-btn" id="addHolidayBtn" style="white-space:nowrap;">＋ 加入公休</button>
@@ -1154,15 +1207,80 @@
     cmsBody.querySelector("#cmsAnnText").addEventListener("input", (e) => { brand.announcementText = e.target.value; syncAndRender(false); });
     cmsBody.querySelector("#cmsAnnEnd").addEventListener("change", (e) => { brand.announcementEndDate = e.target.value; syncAndRender(false); });
     cmsBody.querySelectorAll("[data-br]").forEach((inp) => inp.addEventListener("input", () => { brand[inp.dataset.br] = inp.value; syncAndRender(false); }));
-    cmsBody.querySelectorAll("[data-store-img]").forEach((inp) =>
-      inp.addEventListener("input", () => {
-        store[inp.dataset.storeImg] = inp.value;
+
+    const addStoreBtn = cmsBody.querySelector("#addStoreBtn");
+    if (addStoreBtn) {
+      addStoreBtn.addEventListener("click", () => {
+        if (stores.length >= 3) return;
+        stores.push({
+          id: "store_" + (stores.length + 1),
+          shortName: `職人第 ${stores.length + 1} 店`,
+          name: `職人眼鏡・第 ${stores.length + 1} 分店`,
+          enabled: true,
+          mrtBadge: "交通便利",
+          address: "請填入分店地址",
+          landmark: "周邊地標與停車說明",
+          hours: "週二至週日 13:00 – 22:00",
+          closedNote: "每週一公休",
+          phone: "03-328-8318",
+          openHour: 13,
+          closeHour: 22,
+          closedWeekday: 1,
+          payments: ["Apple Pay", "LINE Pay", "街口支付"],
+          doorImg: "assets/images/store-door-sign.jpg",
+          mapImg: "",
+          googleReviewUrl: "",
+        });
+        data.store = stores[0];
+        syncAndRender(true);
+      });
+    }
+    cmsBody.querySelectorAll("[data-del-store]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        stores.splice(Number(btn.dataset.delStore), 1);
+        data.store = stores[0];
+        syncAndRender(true);
+      })
+    );
+    cmsBody.querySelectorAll("[data-st-en]").forEach((cb) =>
+      cb.addEventListener("change", () => {
+        stores[Number(cb.dataset.stEn)].enabled = cb.checked;
         syncAndRender(false);
       })
     );
-    cmsBody.querySelectorAll("[data-store]").forEach((inp) => inp.addEventListener("input", () => { store[inp.dataset.store] = inp.value; syncAndRender(false); }));
-    cmsBody.querySelector("#cmsClosedDay").addEventListener("change", (e) => { store.closedWeekday = Number(e.target.value); syncAndRender(false); });
-    cmsBody.querySelector("#cmsPayments").addEventListener("input", (e) => { store.payments = e.target.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean); syncAndRender(false); });
+    cmsBody.querySelectorAll("[data-msi]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        stores[Number(inp.dataset.msi)][inp.dataset.k] = inp.value;
+        data.store = stores[0];
+        syncAndRender(false);
+      })
+    );
+    cmsBody.querySelectorAll("[data-msi-day]").forEach((sel) =>
+      sel.addEventListener("change", () => {
+        stores[Number(sel.dataset.msiDay)].closedWeekday = Number(sel.value);
+        data.store = stores[0];
+        syncAndRender(false);
+      })
+    );
+    cmsBody.querySelectorAll("[data-msi-pay]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        stores[Number(inp.dataset.msiPay)].payments = inp.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+        data.store = stores[0];
+        syncAndRender(false);
+      })
+    );
+    cmsBody.querySelectorAll("[data-clear-smap]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        stores[Number(btn.dataset.clearSmap)].mapImg = "";
+        syncAndRender(true);
+      })
+    );
+    cmsBody.querySelectorAll("[data-opt]").forEach((inp) =>
+      inp.addEventListener("input", () => {
+        booking.optometrists[Number(inp.dataset.opt)] = inp.value;
+        syncAndRender(false);
+      })
+    );
     cmsBody.querySelector("#cmsBookServices").addEventListener("input", (e) => { booking.services = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); syncAndRender(false); });
     cmsBody.querySelector("#cmsBookSlots").addEventListener("input", (e) => { booking.slots = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); syncAndRender(false); });
 
@@ -1181,14 +1299,9 @@
         syncAndRender(true);
       })
     );
-    const clearMapBtn = cmsBody.querySelector("#clearStoreMapBtn");
-    if (clearMapBtn) {
-      clearMapBtn.addEventListener("click", () => { store.mapImg = ""; syncAndRender(true); });
-    }
     bindImageStudioTriggers((attr) => {
-      if (attr.includes("doorImg")) return (url) => { store.doorImg = url; syncAndRender(true); };
-      if (attr.includes("mapImg")) return (url) => { store.mapImg = url; syncAndRender(true); };
-      return null;
+      const m = attr.match(/data-msi="(\d+)" data-k="(\w+)"/);
+      return m ? (url) => { stores[Number(m[1])][m[2]] = url; data.store = stores[0]; syncAndRender(true); } : null;
     });
   }
 
@@ -1258,9 +1371,11 @@
     });
   }
 
-  // ===== TAB 5: 配鏡方案 (含排序、複製) =====
+  // ===== TAB 5: 配鏡方案 + 授權鏡片品牌區 (標題、4 品牌／品項／背景圖皆可改) =====
   function renderPlansEditor(data) {
     const plans = data.plans || [];
+    const lp = data.lensPartners || { heading: "AUTHORIZED OPTICAL LENS PARTNERS", items: [] };
+    data.lensPartners = lp;
     cmsBody.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <span style="font-size:12px;color:var(--ink-secondary);">共 ${plans.length} 組處方箋配鏡方案</span>
@@ -1290,6 +1405,34 @@
       `
         )
         .join("")}
+
+      <div class="cms-card" style="margin-top:16px;">
+        <div class="cms-card__head"><strong>🔭 國際授權鏡片品牌區（標題、4 品牌／品項／背景圖）</strong></div>
+        <div class="cms-field">
+          <label>區塊上方標題文字</label>
+          <input class="cms-input" id="cmsLpHeading" value="${escAttr(lp.heading)}" />
+        </div>
+        ${(lp.items || [])
+          .map(
+            (b, bi) => `
+          <div style="background:var(--bg-paper);border-radius:12px;padding:10px;margin-bottom:8px;border:1px solid var(--line-subtle);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;">
+              <strong>品牌格 #${bi + 1}</strong>
+              ${b.bgImg ? `<button type="button" class="cms-mini-btn" data-clear-lpbg="${bi}">清除背景圖</button>` : ""}
+            </div>
+            <div class="cms-grid-2">
+              <div class="cms-field"><label>品牌名稱</label><input class="cms-input" data-lp="${bi}" data-k="brand" value="${escAttr(b.brand)}" /></div>
+              <div class="cms-field"><label>品項說明</label><input class="cms-input" data-lp="${bi}" data-k="item" value="${escAttr(b.item)}" /></div>
+            </div>
+            <div class="cms-field" style="margin-bottom:0;">
+              <label>方塊背景圖（選填，加上後文字自動反白提亮）</label>
+              ${imgPickerHtml(b.bgImg || "", `data-lp="${bi}" data-k="bgImg"`)}
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
     `;
     cmsBody.querySelector("#addPlanBtn").addEventListener("click", () => {
       data.plans.push({ id: "rx_" + Date.now(), tag: "LIMITED // SEASONAL", name: "限時買一送一超值專案", prefix: "NT$", price: "1,500", suffix: "", desc: "檔期限定活動，歡迎揪親友同行或自配兩副日常交替。", perks: ["買一送一", "完整驗光", "終身保養"] });
@@ -1311,6 +1454,13 @@
       data.plans[Number(inp.dataset.plPerks)].perks = inp.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
       syncAndRender(false);
     }));
+    cmsBody.querySelector("#cmsLpHeading").addEventListener("input", (e) => { lp.heading = e.target.value; syncAndRender(false); });
+    cmsBody.querySelectorAll("[data-lp]").forEach((inp) => inp.addEventListener("input", () => { lp.items[Number(inp.dataset.lp)][inp.dataset.k] = inp.value; syncAndRender(false); }));
+    cmsBody.querySelectorAll("[data-clear-lpbg]").forEach((btn) => btn.addEventListener("click", () => { lp.items[Number(btn.dataset.clearLpbg)].bgImg = ""; syncAndRender(true); }));
+    bindImageStudioTriggers((attr) => {
+      const m = attr.match(/data-lp="(\d+)"/);
+      return m ? (url) => { lp.items[Number(m[1])].bgImg = url; syncAndRender(true); } : null;
+    });
   }
 
   // ===== TAB 6: 原木空間照片、驗光 4 步驟、超薄實驗室案例 =====
@@ -1409,6 +1559,15 @@
           .join("")}
       </div>
 
+      <div class="cms-card" style="margin-top:14px;">
+        <div class="cms-card__head"><strong>⭐ 第一層 Google 4★／5★ 好評自動輪播設定</strong></div>
+        <label class="cms-toggle-row" style="margin-bottom:6px;">
+          <span>在網站第一層自動輪播 4★／5★ 顧客好評</span>
+          <input type="checkbox" id="cmsTopRevToggle" ${data.reviewsConfig && data.reviewsConfig.showTopCarousel ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--accent-seal);" />
+        </label>
+        <p style="font-size:11px;color:var(--ink-muted);">三家門市的 Google 商家評論連結請於「公告與門市」各自貼上，系統會自動顯示直連按鈕並輪播下方 4–5 星評論。</p>
+      </div>
+
       <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;">
         <strong style="font-size:13px;">在地顧客口碑 (${(data.reviews || []).length})</strong>
         <button type="button" class="cms-mini-btn" id="addReviewBtn">＋ 新增好評</button>
@@ -1417,10 +1576,20 @@
         .map(
           (r, i) => `
         <div class="cms-card">
-          <div class="cms-card__head"><strong>好評 #${i + 1}</strong><button type="button" class="cms-icon-btn cms-mini-btn--danger" data-del-rev="${i}">✕</button></div>
+          <div class="cms-card__head">
+            <strong>好評 #${i + 1}</strong>
+            <div class="cms-action-group">
+              <select class="cms-select" data-rev-star="${i}" style="width:auto;padding:4px 8px;font-size:11px;">
+                <option value="5" ${Number(r.stars || 5) === 5 ? "selected" : ""}>★★★★★ 5星</option>
+                <option value="4" ${Number(r.stars) === 4 ? "selected" : ""}>★★★★ 4星</option>
+                <option value="3" ${Number(r.stars) === 3 ? "selected" : ""}>★★★ 3星（不入第一層輪播）</option>
+              </select>
+              <button type="button" class="cms-icon-btn cms-mini-btn--danger" data-del-rev="${i}">✕</button>
+            </div>
+          </div>
           <div class="cms-grid-2">
             <div class="cms-field"><label>顧客</label><input class="cms-input" data-rev="${i}" data-k="author" value="${escAttr(r.author)}" /></div>
-            <div class="cms-field"><label>標籤</label><input class="cms-input" data-rev="${i}" data-k="tag" value="${escAttr(r.tag)}" /></div>
+            <div class="cms-field"><label>門市／標籤</label><input class="cms-input" data-rev="${i}" data-k="tag" value="${escAttr(r.tag)}" /></div>
           </div>
           <div class="cms-field"><label>評價內容</label><textarea class="cms-textarea" data-rev="${i}" data-k="quote">${escAttr(r.quote)}</textarea></div>
         </div>
@@ -1447,7 +1616,18 @@
 
     cmsBody.querySelector("#cmsCtBrands").addEventListener("input", (e) => { ct.brands = e.target.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean); syncAndRender(false); });
     cmsBody.querySelectorAll("[data-sw]").forEach((inp) => inp.addEventListener("input", () => { ct.swatches[Number(inp.dataset.sw)][inp.dataset.k] = inp.value; syncAndRender(false); }));
-    cmsBody.querySelector("#addReviewBtn").addEventListener("click", () => { data.reviews.unshift({ author: "王小姐 · 林口", tag: "日韓配鏡體驗", stars: 5, quote: "驗光細心又親切，選框審美超在線！" }); syncAndRender(true); });
+    cmsBody.querySelector("#cmsTopRevToggle").addEventListener("change", (e) => {
+      data.reviewsConfig = data.reviewsConfig || {};
+      data.reviewsConfig.showTopCarousel = e.target.checked;
+      syncAndRender(false);
+    });
+    cmsBody.querySelectorAll("[data-rev-star]").forEach((sel) =>
+      sel.addEventListener("change", () => {
+        data.reviews[Number(sel.dataset.revStar)].stars = Number(sel.value);
+        syncAndRender(false);
+      })
+    );
+    cmsBody.querySelector("#addReviewBtn").addEventListener("click", () => { data.reviews.unshift({ author: "王小姐 · 新莊民安店", tag: "日韓配鏡體驗", stars: 5, quote: "驗光細心又親切，選框審美超在線！" }); syncAndRender(true); });
     cmsBody.querySelector("#addFaqBtn").addEventListener("click", () => { data.faqs.push({ q: "門市附近方便停車嗎？", a: "門市對面全家便利商店旁即有停車場，開車或騎車都非常方便。" }); syncAndRender(true); });
     cmsBody.querySelectorAll("[data-del-rev]").forEach((b) => b.addEventListener("click", () => { data.reviews.splice(Number(b.dataset.delRev), 1); syncAndRender(true); }));
     cmsBody.querySelectorAll("[data-del-faq]").forEach((b) => b.addEventListener("click", () => { data.faqs.splice(Number(b.dataset.delFaq), 1); syncAndRender(true); }));
