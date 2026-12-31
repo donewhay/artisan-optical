@@ -1,6 +1,6 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:09:22 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:18:03 */
 window.ARTISAN_DATA = {
-  "theme": "noir-gold",
+  "theme": "seoul-slate",
   "security": {
     "pinEnabled": true,
     "pin": "8888",
@@ -543,15 +543,15 @@ window.ARTISAN_DATA = {
     }
   ],
   "style": {
-    "heroLayout": "arch",
-    "lookbookLayout": "strip",
+    "heroLayout": "poster",
+    "lookbookLayout": "masonry",
     "radiusMode": "soft",
     "spacingMode": "normal",
     "cardStyle": "soft",
     "customAccent": "",
     "customPaper": "",
-    "textureMode": "paper",
-    "frameMask": "rounded",
+    "textureMode": "grid",
+    "frameMask": "arch",
     "heroFocusX": 50,
     "heroFocusY": 22,
     "fontStyle": "serif",
