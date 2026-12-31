@@ -1,4 +1,4 @@
-/* Artisan Optical Site CMS Data - Updated 2026/12/31 13:19:04 */
+/* Artisan Optical Site CMS Data - Updated 2026/12/31 14:09:22 */
 window.ARTISAN_DATA = {
   "theme": "noir-gold",
   "security": {
@@ -48,7 +48,7 @@ window.ARTISAN_DATA = {
     "enName": "ARTISAN OPTICAL",
     "heroCode": "NO.01 // A7 WENQING ATELIER",
     "heroArchTag": "JK MINIMAL · SELECT",
-    "heroMainImg": "assets/images/hero-lifestyle.jpg",
+    "heroMainImg": "assets/images/uploads/img_20261231_140827_515.jpg",
     "heroHeadline": "Lightness, *precision*,\nand quiet craft.",
     "heroLead": "以溫潤原木空間承載日韓年輕鏡框美學，結合高度近視超薄薄化技術與國家級精準驗光，讓日常配鏡成為輕盈無負擔的精品儀式。",
     "announcementEnabled": true,
@@ -551,7 +551,7 @@ window.ARTISAN_DATA = {
     "customAccent": "",
     "customPaper": "",
     "textureMode": "paper",
-    "frameMask": "arch",
+    "frameMask": "rounded",
     "heroFocusX": 50,
     "heroFocusY": 22,
     "fontStyle": "serif",
